@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Phân Tích & Thống Kê - GoVie Admin</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /*==================================================
+      DESIGN SYSTEM & VARIABLES
+    ==================================================*/
+    :root {
+      --font-primary: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      --bg-gradient: linear-gradient(135deg, #f4f7fe 0%, #eef2f6 100%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(226, 232, 240, 0.8);
+      --primary: #4318FF;
+      --primary-gradient: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+      --secondary-gradient: linear-gradient(135deg, #FF7657 0%, #FF5A36 100%);
+      --success-gradient: linear-gradient(135deg, #05CD99 0%, #00B584 100%);
+      --info-gradient: linear-gradient(135deg, #39B0FF 0%, #1789FC 100%);
+      --warning-gradient: linear-gradient(135deg, #FFB547 0%, #E0931F 100%);
+      
+      --text-dark: #1B2559;
+      --text-muted: #A3AED0;
+      --shadow-sm: 0px 4px 14px rgba(112, 144, 176, 0.08);
+      --shadow-md: 0px 18px 40px rgba(112, 144, 176, 0.12);
+      --shadow-hover: 0px 20px 45px rgba(67, 24, 255, 0.15);
+      --border-radius-xl: 20px;
+      --border-radius-lg: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(67, 24, 255, 0.03) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(255, 118, 87, 0.03) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /*==================================================
+      MAIN CONTAINER & HEADER BANNER
+    ==================================================*/
+    .dashboard-container {
+      width: 92%;
+      max-width: 1400px;
+      margin: 90px auto 40px auto;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-container {
+        width: 95%;
+        margin: 80px auto 30px auto;
+      }
+    }
+
+    .dashboard-header {
+      background: linear-gradient(135deg, #1b2559 0%, #2b3674 100%);
+      border-radius: var(--border-radius-xl);
+      padding: 35px 40px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(27, 37, 89, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-header::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(134, 140, 255, 0.35) 0%, rgba(27, 37, 89, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-info h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-info h1 i {
+      color: #868CFF;
+    }
+
+    .header-info p {
+      color: #A3AED0;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .header-badge i {
+      color: #FF7657;
+    }
+
+    /*==================================================
+      FILTER CARD & CONTROLS
+    ==================================================*/
+    .filter-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-lg);
+      padding: 20px 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .filter-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-title i {
+      color: var(--primary);
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .select-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .select-wrapper i {
+      position: absolute;
+      left: 16px;
+      color: var(--primary);
+      font-size: 1rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 12px 40px 12px 42px;
+      font-family: var(--font-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #ffffff;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 160px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .filter-select:hover {
+      border-color: #868CFF;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.12);
+    }
+
+    .select-wrapper::after {
+      content: "\f0d7";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      right: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn-filter {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-family: var(--font-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(67, 24, 255, 0.25);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-filter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(67, 24, 255, 0.35);
+    }
+
+    /*==================================================
+      STATS GRID & CARDS
+    ==================================================*/
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(67, 24, 255, 0.25);
+    }
+
+    .stat-card:nth-child(1):hover::after { background: var(--info-gradient); }
+    .stat-card:nth-child(2):hover::after { background: var(--secondary-gradient); }
+    .stat-card:nth-child(3):hover::after { background: var(--success-gradient); }
+    .stat-card:nth-child(4):hover::after { background: var(--warning-gradient); }
+
+    .stat-icon-wrapper {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover .stat-icon-wrapper {
+      transform: scale(1.1) rotate(4deg);
+    }
+
+    .icon-views { background: var(--info-gradient); }
+    .icon-posts { background: var(--secondary-gradient); }
+    .icon-users { background: var(--success-gradient); }
+    .icon-likes { background: var(--warning-gradient); }
+
+    .stat-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-subtext {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #05CD99;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /*==================================================
+      CHARTS GRID & CARDS
+    ==================================================*/
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .chart-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(67, 24, 255, 0.2);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .chart-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chart-title-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(67, 24, 255, 0.08);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 330px;
+      width: 100%;
+    }
+
+    /*==================================================
+      EXTRA SECTION GRID: BOOKMARKS & ACTIVITY FEED
+    ==================================================*/
+    .extra-section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 35px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .info-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card-title i {
+      color: var(--primary);
+    }
+
+    /* Bookmark List Items */
+    .bookmark-list {
+      list-style: none;
+    }
+
+    .bookmark-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      margin-bottom: 12px;
+      transition: all 0.25s ease;
+      border: 1px solid #E2E8F0;
+    }
+
+    .bookmark-item:hover {
+      background: #ffffff;
+      transform: translateX(6px);
+      box-shadow: 0 6px 18px rgba(67, 24, 255, 0.1);
+      border-color: rgba(67, 24, 255, 0.3);
+    }
+
+    .bookmark-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 80%;
+    }
+
+    .bookmark-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 118, 87, 0.12);
+      color: #FF5A36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bookmark-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bookmark-badge {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(67, 24, 255, 0.2);
+    }
+
+    /* Activity Stream Feed */
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .activity-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(67, 24, 255, 0.2);
+    }
+
+    .activity-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .activity-desc {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .activity-time {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /*==================================================
+      RESPONSIVE BREAKPOINTS
+    ==================================================*/
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .extra-section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .dashboard-header { flex-direction: column; align-items: flex-start; gap: 18px; padding: 28px; }
+      .filter-card { flex-direction: column; align-items: flex-start; }
+      .filter-controls { width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .filter-controls { flex-direction: column; width: 100%; }
+      .select-wrapper, .filter-select, .btn-filter { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER ADMIN -->
+  <%- include('../partials/header_admin') %>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <div class="dashboard-container">
+
+    <!-- WELCOME HEADER BANNER -->
+    <div class="dashboard-header">
+      <div class="header-info">
+        <h1><i class="fas fa-chart-line"></i> Bảng Phân Tích & Thống Kê</h1>
+        <p>Tổng quan chỉ số hoạt động & tương tác trên hệ thống GoVie</p>
+      </div>
+      <div class="header-badge">
+        <i class="fas fa-calendar-check"></i>
+        <span>Tháng <%= month %> / <%= year %></span>
+      </div>
+    </div>
+
+    <!-- FILTER CARD -->
+    <div class="filter-card">
+      <div class="filter-title">
+        <i class="fas fa-sliders"></i>
+        <span>Bộ Lọc Thời Gian</span>
+      </div>
+
+      <div class="filter-controls">
+        <div class="select-wrapper">
+          <i class="fas fa-calendar-alt"></i>
+          <select id="filterMonth" class="filter-select">
+            <% for(let i = 1; i <= 12; i++) { %>
+              <option value="<%= i %>" <%= month == i ? 'selected' : '' %>>Tháng <%= i %></option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="select-wrapper">
+          <i class="fas fa-calendar-days"></i>
+          <select id="filterYear" class="filter-select">
+            <% years.forEach(y => { %>
+              <option value="<%= y.year %>" <%= y.year == year ? 'selected' : '' %>>Năm <%= y.year %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <button id="filterButton" class="btn-filter">
+          <i class="fas fa-filter"></i>
+          <span>Áp Dụng</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS CARDS GRID -->
+    <div class="stats-grid">
+      <!-- Total Views -->
+      <div class="stat-card">
+        <div class="stat-icon-wrapper icon-views">
+          <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Tổng Lượt Xem</span>
+          <span class="stat-value" id="totalViews">
+            <%= parseInt(totalViews.total) ? parseInt(totalViews.total).toLocaleString("vi-VN") : 0 %>
+          </span>
+          <span class="stat-subtext"><i class="fas fa-arrow-up"></i> Lượt xem tháng <%= month %></span>
+        </div>
+      </div>
+
+      <!-- Total Articles -->
+      <div class="stat-card">
+        <div class="stat-icon-wrapper icon-posts">
+          <i class="fas fa-newspaper"></i>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Bài Viết Public</span>
+          <span class="stat-value" id="articlesCount">
+            <%= parseInt(totalPosts.total) ? parseInt(totalPosts.total).toLocaleString("vi-VN") : 0 %>
+          </span>
+          <span class="stat-subtext"><i class="fas fa-check-circle"></i> Đã xuất bản</span>
+        </div>
+      </div>
+
+      <!-- Total Users -->
+      <div class="stat-card">
+        <div class="stat-icon-wrapper icon-users">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Thành Viên Mới</span>
+          <span class="stat-value" id="usersCount">
+            <%= parseInt(totalUsers.total) ? parseInt(totalUsers.total).toLocaleString("vi-VN") : 0 %>
+          </span>
+          <span class="stat-subtext"><i class="fas fa-user-plus"></i> Đăng ký trong tháng</span>
+        </div>
+      </div>
+
+      <!-- Total Likes -->
+      <div class="stat-card">
+        <div class="stat-icon-wrapper icon-likes">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Lượt Yêu Thích</span>
+          <span class="stat-value" id="totalLikes">
+            <%= parseInt(totalLikes.total) ? parseInt(totalLikes.total).toLocaleString("vi-VN") : 0 %>
+          </span>
+          <span class="stat-subtext"><i class="fas fa-thumbs-up"></i> Tương tác thả tim</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="charts-grid">
+      <!-- Top Articles Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <div class="chart-title-icon"><i class="fas fa-fire"></i></div>
+            <span>Top Bài Viết Nhiều Lượt Xem</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="topArticlesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Users Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <div class="chart-title-icon"><i class="fas fa-trophy"></i></div>
+            <span>Top Người Dùng Tương Tác</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="topUsersChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Distribution Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <div class="chart-title-icon"><i class="fas fa-layer-group"></i></div>
+            <span>Lượt Xem Theo Danh Mục</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="categoryDistributionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Locations Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div class="chart-title">
+            <div class="chart-title-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <span>Top Địa Điểm Du Lịch Hot Nhất</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="topLocationsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Monthly Views Chart (Full Width Span) -->
+      <div class="chart-card" style="grid-column: 1 / -1;">
+        <div class="chart-header">
+          <div class="chart-title">
+            <div class="chart-title-icon"><i class="fas fa-chart-area"></i></div>
+            <span>Lượt Truy Cập Hàng Ngày</span>
+          </div>
+        </div>
+        <div class="chart-container" style="height: 280px;">
+          <canvas id="monthlyViewsChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRA SECTION: BOOKMARKS & RECENT ACTIVITIES -->
+    <div class="extra-section-grid">
+
+      <!-- TOP BOOKMARKED POSTS -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-title">
+            <i class="fas fa-bookmark"></i>
+            <span>Bài Viết Được Lưu Nhất</span>
+          </div>
+        </div>
+
+        <ul class="bookmark-list">
+          <% if (topBookmarks && topBookmarks.length > 0) { %>
+            <% topBookmarks.forEach(bm => { %>
+              <li class="bookmark-item">
+                <div class="bookmark-info">
+                  <div class="bookmark-icon"><i class="fas fa-bookmark"></i></div>
+                  <span class="bookmark-title" title="<%= bm.Title %>"><%= bm.Title %></span>
+                </div>
+                <div class="bookmark-badge">
+                  <i class="fas fa-star"></i> <%= bm.TotalBookmarks %> lượt lưu
+                </div>
+              </li>
+            <% }) %>
+          <% } else { %>
+            <li class="bookmark-item">
+              <span class="bookmark-title" style="color: var(--text-muted);">Chưa có bài viết nào được lưu</span>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+
+      <!-- RECENT ACTIVITIES FEED -->
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-title">
+            <i class="fas fa-history"></i>
+            <span>Nhật Ký Hoạt Động Gần Đây</span>
+          </div>
+        </div>
+
+        <div class="activity-feed">
+          <% if (recentActivities && recentActivities.length > 0) { %>
+            <% recentActivities.forEach(act => { %>
+              <div class="activity-item">
+                <div class="activity-avatar">
+                  <%= act.AdminName ? act.AdminName.substring(0, 1).toUpperCase() : 'A' %>
+                </div>
+                <div class="activity-content">
+                  <span class="activity-desc"><%= act.Description %></span>
+                  <span class="activity-time">
+                    <i class="far fa-clock"></i> 
+                    <%= new Date(act.CreatedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) %>
+                  </span>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="activity-item">
+              <span class="activity-desc" style="color: var(--text-muted);">Chưa có nhật ký hoạt động nào</span>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <%- include('../partials/footer') %>
+
+  <!-- CHART.JS LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- SERVER DATA INJECTION -->
+  <script>
+    const hostPosts = <%- JSON.stringify(hotPosts || []) %>;
+    const topUsers = <%- JSON.stringify(topUsers || []) %>;
+    const totalPostOfCategory = <%- JSON.stringify(totalPostOfCategory || []) %>;
+    const statistics = <%- JSON.stringify(statistics || []) %>;
+    const topLocations = <%- JSON.stringify(topLocations || []) %>;
+    const topBookmarks = <%- JSON.stringify(topBookmarks || []) %>;
+    const recentActivities = <%- JSON.stringify(recentActivities || []) %>;
+  </script>
+
+  <!-- DASHBOARD CONTROLLER JS -->
+  <script src="/js/home_admin.js"></script>
+</body>
+</html>

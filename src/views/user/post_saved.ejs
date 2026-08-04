@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài viết đã lưu - GoVie</title>
+  <style>
+    #saved-page { --saved-ink:#102a43; --saved-muted:#64748b; --saved-brand:#0b63ce; --saved-sky:#0ea5e9; margin-top:75px; overflow:hidden; color:var(--saved-ink); background:#fff; }
+    #saved-page * { box-sizing:border-box; }
+    .saved-container { width:min(1180px, calc(100% - 40px)); margin:0 auto; }
+    .saved-hero { position:relative; overflow:hidden; padding:64px 0 68px; color:#fff; background:linear-gradient(115deg,#0b2e6f,#0b63ce 62%,#0ea5e9); }
+    .saved-hero::before { content:""; position:absolute; width:400px; height:400px; top:-230px; right:7%; border:64px solid rgba(255,255,255,.07); border-radius:50%; }
+    .saved-hero-content { position:relative; z-index:1; max-width:730px; }
+    .saved-kicker { display:inline-flex; align-items:center; gap:9px; margin-bottom:15px; color:#bae6fd; font-size:.77rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .saved-hero h1 { margin:0 0 14px; font-size:clamp(2.35rem,5vw,4rem); line-height:1.05; letter-spacing:-.045em; font-weight:800; }
+    .saved-hero p { max-width:570px; margin:0; color:rgba(255,255,255,.84); font-size:1.05rem; line-height:1.75; }
+    .saved-content { min-height:480px; padding:63px 0 88px; background:linear-gradient(180deg,#eff7ff 0,#fff 72%); }
+    .saved-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:31px; }
+    .saved-heading h2 { margin:0 0 8px; font-size:clamp(1.7rem,3vw,2.35rem); letter-spacing:-.035em; }
+    .saved-heading p { margin:0; color:var(--saved-muted); }
+    .saved-total { display:inline-flex; align-items:center; gap:7px; padding:9px 13px; border-radius:99px; color:#0b63ce; background:#dbeafe; font-size:.83rem; font-weight:700; white-space:nowrap; }
+    .saved-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:23px; }
+    .saved-card { position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #dbeafe; border-radius:18px; background:#fff; box-shadow:0 8px 20px rgba(16,42,67,.05); cursor:pointer; transition:transform .25s,box-shadow .25s,border-color .25s; }
+    .saved-card:hover { transform:translateY(-7px); border-color:#93c5fd; box-shadow:0 19px 38px rgba(11,99,206,.16); }
+    .saved-image { height:205px; overflow:hidden; background:#dbeafe; }.saved-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }.saved-card:hover .saved-image img { transform:scale(1.07); }
+    .remove-saved-btn { position:absolute; z-index:2; top:13px; right:13px; display:grid; place-items:center; width:39px; height:39px; border:0; border-radius:50%; color:#fff; background:rgba(15,42,83,.74); backdrop-filter:blur(8px); cursor:pointer; box-shadow:0 4px 12px rgba(15,42,83,.2); transition:transform .2s,background .2s; }.remove-saved-btn:hover { background:#dc2626; transform:scale(1.1); }.remove-saved-btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    .saved-card-body { display:flex; flex:1; flex-direction:column; padding:21px; }.saved-card-body h3 { display:-webkit-box; overflow:hidden; margin:0 0 10px; color:var(--saved-ink); font-size:1.15rem; font-weight:700; line-height:1.4; -webkit-line-clamp:2; -webkit-box-orient:vertical; transition:color .2s; }.saved-card:hover h3 { color:var(--saved-brand); }.saved-card-body > p { display:-webkit-box; overflow:hidden; margin:0 0 20px; color:var(--saved-muted); font-size:.91rem; line-height:1.65; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .meta { display:flex; justify-content:space-between; gap:11px; margin-top:auto; padding-top:15px; border-top:1px solid #e5eefb; color:#78909f; font-size:.76rem; }.meta p { display:flex; align-items:center; gap:6px; min-width:0; margin:0; }.posted-date { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.meta i { color:var(--saved-brand); }
+    .empty-category { max-width:650px; margin:0 auto; padding:60px 30px; border:1px solid #dbeafe; border-radius:22px; text-align:center; background:#fff; box-shadow:0 14px 32px rgba(11,99,206,.08); }.empty-icon { display:grid; place-items:center; width:72px; height:72px; margin:0 auto 21px; border-radius:50%; color:var(--saved-brand); background:#dbeafe; font-size:1.8rem; }.empty-title { margin:0 0 10px; font-size:1.55rem; }.empty-message { max-width:420px; margin:0 auto 25px; color:var(--saved-muted); line-height:1.7; }.back-home-btn { display:inline-flex; align-items:center; gap:8px; padding:13px 19px; border-radius:10px; color:#fff; background:var(--saved-brand); font-weight:700; text-decoration:none; box-shadow:0 9px 18px rgba(11,99,206,.2); transition:transform .2s,background .2s; }.back-home-btn:hover { color:#fff; background:#084fa6; transform:translateY(-3px); }
+    @media (max-width:980px) { .saved-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:650px) { #saved-page { margin-top:70px; }.saved-container { width:min(100% - 32px,1180px); }.saved-hero { padding:50px 0; }.saved-content { padding:46px 0 65px; }.saved-heading { flex-direction:column; align-items:start; gap:12px; }.saved-grid { grid-template-columns:1fr; gap:18px; }.saved-image { height:220px; } }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header.ejs") %>
+  <main id="saved-page">
+    <section class="saved-hero">
+      <div class="saved-container saved-hero-content">
+        <span class="saved-kicker"><i class="fa-solid fa-bookmark"></i> Danh sách của bạn</span>
+        <h1>Những bài viết đã lưu</h1>
+        <p>Giữ lại các cẩm nang và cảm hứng du lịch để xem lại bất cứ khi nào bạn cần lên kế hoạch.</p>
+      </div>
+    </section>
+    <section class="saved-content"><div class="saved-container">
+      <% if (posts.length > 0) { %>
+        <div class="saved-heading"><div><h2>Kho lưu trữ của bạn</h2><p>Những ý tưởng hay luôn ở đây, sẵn sàng cho chuyến đi kế tiếp.</p></div><span class="saved-total"><i class="fa-solid fa-bookmark"></i><%= posts.length %> bài viết</span></div>
+        <div class="saved-grid">
+          <% posts.forEach((post) => { %>
+            <article class="saved-card" onclick="window.location.href='/bai-viet?id=<%= post.ID %>'">
+              <div class="saved-image"><img src="<%= post.Thumbnail %>" alt="<%= post.Title %>"></div>
+              <button class="remove-saved-btn" type="button" onclick="removeSaved('<%= post.ID %>', event)" title="Bỏ lưu" aria-label="Bỏ lưu bài viết <%= post.Title %>"><i class="fa-solid fa-bookmark"></i></button>
+              <div class="saved-card-body"><h3><%= post.Title %></h3><p><%= post.Description %></p><div class="meta"><p class="posted-date"><i class="fa-regular fa-calendar"></i><%= new Date(post.CreateAt).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }) %></p><p><i class="fa-regular fa-eye"></i><%= parseInt(post.Views).toLocaleString("vi-VN") %></p></div></div>
+            </article>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-category"><div class="empty-icon"><i class="fa-regular fa-bookmark"></i></div><h2 class="empty-title">Chưa có bài viết được lưu</h2><p class="empty-message">Lưu lại những bài viết hữu ích để có một cuốn cẩm nang riêng cho hành trình của bạn.</p><a href="/" class="back-home-btn">Khám phá ngay <i class="fa-solid fa-arrow-right"></i></a></div>
+      <% } %>
+    </div></section>
+  </main>
+  <%- include("../partials/footer.ejs") %>
+  <script src="/js/post_saved.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu - GoVie</title>
+  <style>
+    :root {
+      --about-ink: #102a43;
+      --about-muted: #627d98;
+      --about-brand: #0b63ce;
+      --about-accent: #0ea5e9;
+      --about-sand: #eff7ff;
+    }
+
+    #about-content { overflow: hidden; background: #fff; color: var(--about-ink); }
+    #about-content * { box-sizing: border-box; }
+    #about-content section { padding: 92px max(20px, 6vw); }
+    #about-content .container { width: min(1180px, 100%); margin: 0 auto; }
+
+    .about-hero {
+      min-height: 650px;
+      margin-top: 75px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      padding: 80px 20px;
+      color: #fff;
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2200&q=85') center/cover;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(120deg, rgba(11, 46, 111, .9), rgba(11, 99, 206, .55) 55%, rgba(14, 165, 233, .38));
+    }
+    .hero-inner { width: min(800px, 100%); animation: about-rise .75s ease-out both; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 99px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .hero-kicker i { color: #ffd18a; }
+    .about-hero h1 { margin: 22px 0 18px; font-size: clamp(2.85rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.055em; font-weight: 800; }
+    .about-hero h1 em { color: #ffd18a; font-style: normal; }
+    .hero-description { max-width: 610px; margin: 0 auto 32px; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.75; color: rgba(255,255,255,.91); }
+    .hero-button { display: inline-flex; align-items: center; gap: 10px; padding: 15px 23px; color: var(--about-ink); border-radius: 12px; background: #fff; font-weight: 800; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+    .hero-button:hover { color: var(--about-ink); transform: translateY(-3px); box-shadow: 0 16px 30px rgba(0,0,0,.2); }
+    .hero-scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 1.25rem; animation: about-bounce 1.8s infinite; }
+
+    .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; color: var(--about-brand); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-label::before { content: ''; width: 30px; height: 2px; background: var(--about-accent); }
+    .about-section-title { margin: 0; max-width: 650px; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.2; letter-spacing: -.025em; color: var(--about-ink); font-weight: 700; text-transform: none; text-align: left; }
+
+    .story-section { background: linear-gradient(180deg, #fff 0%, var(--about-sand) 100%); }
+    .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(42px, 7vw, 96px); align-items: center; }
+    .story-copy > p { margin: 24px 0 0; color: var(--about-muted); font-size: 1.04rem; line-height: 1.85; }
+    .story-copy > p strong { color: var(--about-brand); }
+    .story-points { display: grid; gap: 15px; margin-top: 28px; }
+    .story-point { display: flex; align-items: center; gap: 13px; font-weight: 700; }
+    .story-point i { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; color: var(--about-brand); background: #dff5f3; }
+    .story-visual { position: relative; padding: 0 0 30px 30px; }
+    .story-visual::before { content: ''; position: absolute; z-index: 0; top: 30px; right: 0; bottom: 0; left: 0; border-radius: 24px; background: #ffd9bd; }
+    .story-visual img { position: relative; z-index: 1; display: block; width: 100%; min-height: 430px; object-fit: cover; border-radius: 24px; box-shadow: 0 22px 45px rgba(16,42,67,.18); }
+    .photo-note { position: absolute; z-index: 2; right: -18px; bottom: 4px; width: 178px; padding: 16px; border-radius: 15px; color: #fff; background: var(--about-ink); box-shadow: 0 13px 30px rgba(16,42,67,.24); }
+    .photo-note strong { display: block; margin-bottom: 4px; font-size: 1.25rem; }
+    .photo-note span { font-size: .78rem; color: rgba(255,255,255,.72); }
+
+    .purpose-section { position: relative; color: #fff; background: var(--about-ink); }
+    .purpose-section::after { content: ''; position: absolute; width: 400px; height: 400px; right: -160px; top: -150px; border-radius: 50%; border: 70px solid rgba(255,255,255,.035); }
+    .purpose-heading { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .9fr; gap: 48px; align-items: end; margin-bottom: 46px; }
+    .purpose-heading .section-label { color: #ffd18a; }
+    .purpose-heading .about-section-title { color: #fff; }
+    .purpose-heading p { margin: 0; color: #b9c8d7; line-height: 1.75; }
+    .purpose-cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .purpose-card { padding: 34px; border: 1px solid rgba(255,255,255,.13); border-radius: 19px; background: rgba(255,255,255,.06); transition: transform .25s, background .25s; }
+    .purpose-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+    .purpose-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 23px; border-radius: 14px; color: var(--about-ink); background: #ffd18a; font-size: 1.35rem; }
+    .purpose-card h3 { margin: 0 0 12px; font-size: 1.4rem; }
+    .purpose-card p { margin: 0; color: #c5d2de; line-height: 1.7; }
+
+    .values-section { background: #fff; }
+    .values-heading { display: flex; justify-content: space-between; gap: 32px; align-items: end; margin-bottom: 42px; }
+    .values-heading p { max-width: 355px; margin: 0; color: var(--about-muted); line-height: 1.7; }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .value-card { min-height: 248px; padding: 28px 24px; border: 1px solid #e7edf0; border-radius: 18px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .value-card:hover { transform: translateY(-7px); border-color: transparent; box-shadow: 0 18px 35px rgba(16,42,67,.12); }
+    .value-number { color: var(--about-accent); font-size: .84rem; font-weight: 800; letter-spacing: .08em; }
+    .value-card i { display: block; margin: 28px 0 18px; color: var(--about-brand); font-size: 1.75rem; }
+    .value-card h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    .value-card p { margin: 0; color: var(--about-muted); font-size: .94rem; line-height: 1.65; }
+
+    .cta-section { padding-top: 0 !important; background: #fff; }
+    .cta-box { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; padding: clamp(30px, 5vw, 55px); overflow: hidden; border-radius: 24px; color: #fff; background: linear-gradient(105deg, #0b2e6f, #0b63ce); position: relative; }
+    .cta-box::before { content: ''; position: absolute; right: -50px; top: -150px; width: 350px; height: 350px; border: 60px solid rgba(255,255,255,.08); border-radius: 50%; }
+    .cta-box h2 { position: relative; margin: 0 0 10px; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+    .cta-box p { position: relative; margin: 0; color: rgba(255,255,255,.8); }
+    .cta-button { position: relative; padding: 14px 21px; white-space: nowrap; border-radius: 11px; color: var(--about-ink); background: #fff; font-weight: 800; text-decoration: none; transition: transform .25s; }
+    .cta-button:hover { color: var(--about-ink); transform: translateY(-3px); }
+
+    @keyframes about-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes about-bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
+    @media (max-width: 900px) { .values-grid { grid-template-columns: repeat(2, 1fr); } .story-grid, .purpose-heading { grid-template-columns: 1fr; } .purpose-heading { gap: 20px; } .story-copy { order: 1; } .story-visual { max-width: 600px; } }
+    @media (max-width: 600px) { #about-content section { padding: 68px 20px; } .about-hero { min-height: 570px; } .about-hero h1 { letter-spacing: -.045em; } .story-visual { padding: 0 0 18px 18px; } .story-visual img { min-height: 320px; } .photo-note { right: -4px; width: 155px; } .purpose-cards, .values-grid { grid-template-columns: 1fr; } .purpose-card { padding: 27px; } .values-heading, .cta-box { grid-template-columns: 1fr; display: grid; align-items: start; } .cta-button { justify-self: start; } }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header") %>
+
+  <main id="about-content">
+    <section class="about-hero">
+      <div class="hero-inner">
+        <span class="hero-kicker"><i class="fa-solid fa-compass"></i> Cảm hứng cho mọi hành trình</span>
+        <h1>Khám phá Việt Nam<br>theo cách <em>rất riêng.</em></h1>
+        <p class="hero-description">GoVie kết nối những tâm hồn yêu dịch chuyển với các câu chuyện, điểm đến và trải nghiệm đáng nhớ.</p>
+        <a class="hero-button" href="#our-story">Câu chuyện của chúng tôi <i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+      <i class="fa-solid fa-chevron-down hero-scroll" aria-hidden="true"></i>
+    </section>
+
+    <section class="story-section" id="our-story">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <div class="section-label">Về GoVie</div>
+          <h2 class="about-section-title">Mỗi chuyến đi đều xứng đáng có một câu chuyện hay.</h2>
+          <p><strong>GoVie</strong> được sinh ra từ niềm tin rằng du lịch không chỉ là đến một nơi mới, mà còn là cách ta mở rộng thế giới của mình. Chúng tôi chọn lọc những thông tin hữu ích và trải nghiệm chân thực để bạn tự tin bắt đầu hành trình.</p>
+          <p>Từ một buổi sớm săn mây đến những con hẻm đầy hương vị địa phương, GoVie ở đây để biến cảm hứng của bạn thành một chuyến đi trọn vẹn.</p>
+          <div class="story-points">
+            <div class="story-point"><i class="fa-solid fa-check"></i> Góc nhìn địa phương, thông tin đáng tin cậy</div>
+            <div class="story-point"><i class="fa-solid fa-check"></i> Gợi ý thiết thực cho từng kiểu hành trình</div>
+          </div>
+        </div>
+        <div class="story-visual">
+          <img src="/img/hue.jpg" alt="Khung cảnh du lịch tại Huế">
+          <div class="photo-note"><strong>34 tỉnh thành</strong><span>và vô vàn điều đang chờ bạn khám phá</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="purpose-section">
+      <div class="container">
+        <div class="purpose-heading">
+          <div><div class="section-label">Điều dẫn lối</div><h2 class="about-section-title">Đồng hành cùng những người ham khám phá.</h2></div>
+          <p>Chúng tôi xây dựng một không gian để mỗi kế hoạch du lịch bắt đầu dễ dàng hơn, và mỗi trải nghiệm đều có thể truyền cảm hứng cho người tiếp theo.</p>
+        </div>
+        <div class="purpose-cards">
+          <article class="purpose-card"><div class="purpose-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Sứ mệnh</h3><p>Giúp mọi người tiếp cận thông tin du lịch chất lượng và tìm được hành trình phù hợp với chính mình.</p></article>
+          <article class="purpose-card"><div class="purpose-icon"><i class="fa-solid fa-binoculars"></i></div><h3>Tầm nhìn</h3><p>Trở thành người bạn đồng hành đáng tin cậy của cộng đồng yêu du lịch Việt Nam.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="values-section">
+      <div class="container">
+        <div class="values-heading"><div><div class="section-label">GoVie mang đến</div><h2 class="about-section-title">Nhiều hơn một danh sách điểm đến.</h2></div><p>Mọi tính năng đều được tạo ra để hành trình của bạn nhẹ nhàng, nhiều cảm hứng và đáng nhớ hơn.</p></div>
+        <div class="values-grid">
+          <article class="value-card"><span class="value-number">01</span><i class="fa-solid fa-map-location-dot"></i><h3>Khám phá sâu hơn</h3><p>Cẩm nang điểm đến được kể bằng trải nghiệm và góc nhìn gần gũi.</p></article>
+          <article class="value-card"><span class="value-number">02</span><i class="fa-solid fa-route"></i><h3>Gợi ý hành trình</h3><p>Lên kế hoạch linh hoạt theo sở thích, thời gian và nhịp điệu riêng của bạn.</p></article>
+          <article class="value-card"><span class="value-number">03</span><i class="fa-solid fa-people-group"></i><h3>Kết nối cộng đồng</h3><p>Lắng nghe những câu chuyện thật từ người đi trước và cùng sẻ chia cảm hứng.</p></article>
+          <article class="value-card"><span class="value-number">04</span><i class="fa-solid fa-sparkles"></i><h3>Luôn mới mẻ</h3><p>Cập nhật xu hướng, địa điểm và ý tưởng mới cho những lần xách ba lô tiếp theo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container"><div class="cta-box"><div><h2>Chuyến đi tiếp theo bắt đầu từ đây.</h2><p>Cùng GoVie tìm một điểm đến khiến bạn muốn lên đường ngay hôm nay.</p></div><a class="cta-button" href="/">Khám phá ngay <i class="fa-solid fa-arrow-right"></i></a></div></div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    /*==============================
+      MODAL & FORM STYLE
+    ==============================*/
+    /* Phần modal che phủ toàn màn hình */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    /* Khi modal được bật, hiển thị với độ mờ 1 */
+    .modal.show {
+        opacity: 1;
+        display: flex;
+    }
+
+    /* Nội dung modal */
+    .modal-content {
+        background: #bbdefb;
+        border-radius: var(--border-radius);
+        padding: 40px 30px;
+        width: 100%;
+        max-width: 400px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        animation: fadeInScale 0.4s ease forwards;
+    }
+
+    /* Hiệu ứng mở modal */
+    @keyframes fadeInScale {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Tiêu đề của form */
+    .modal-content h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        text-align: center;
+        color: var(--primary-color);
+    }
+
+    /* Nhãn cho input */
+    .modal-content label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Input cho form */
+    .modal-content input {
+        width: 100%;
+        padding: 12px;
+        /* margin-bottom: 15px; */
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        font-size: 14px;
+        transition: border 0.3s;
+    }
+
+    .modal-content input:focus {
+        border-color: var(--secondary-color);
+        outline: none;
+    }
+
+    /* Bắt lỗi input nhập vào */
+    .error-message {
+        color: red;
+        /* Màu đỏ đẹp hơn */
+        font-size: 14px;
+        margin: 5px 0px;
+        padding-left: 5px;
+        display: block;
+    }
+
+    /* Nút submit */
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background: var(--secondary-dark);
+    }
+
+    /*------------------------------
+      CÁI NÚT ĐÓNG FORM (CLOSE)
+    ------------------------------*/
+    /* Biểu tượng đóng được hiển thị ở góc trên bên phải của modal */
+    .close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+        background: #f1f1f1;
+        color: #666;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .close:hover {
+        background: var(--secondary-color);
+        color: #fff;
+    }
+
+    /* Chuyển đổi giữa các form (đăng nhập, đăng ký, quên mật khẩu) */
+    .form-switch {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #777;
+        text-align: center;
+    }
+
+    .form-switch a {
+        color: var(--secondary-color);
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .form-switch a:hover {
+        color: var(--secondary-dark);
+    }
+
+    #resend-countdown {
+        font-size: 20px;
+        color: blue;
+        font-weight: 500;
+        font-style: italic;
+    }
+
+    #resend-code {
+        cursor: pointer;
+    }
+
+    .btn-google {
+        width: 100%;
+        padding: 8.5px;
+        background: #4285f4; /* Màu xanh đặc trưng của Google */
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; /* Khoảng cách giữa icon và chữ */
+    }
+
+    .btn-google:hover {
+        background: #357abd; /* Đậm hơn khi hover */
+    }
+
+    .btn-google i {
+        font-size: 18px;
+    }
+
+    /* Áp dụng cho Chrome, Safari, Edge (dựa trên nền Chromium) */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Modern blue authentication dialog */
+    .modal { background: rgba(8, 31, 77, .68); backdrop-filter: blur(10px); }
+    .modal-content { max-width: 430px; padding: 42px 34px 32px; border: 1px solid rgba(147,197,253,.75); border-radius: 22px; background: linear-gradient(155deg, #ffffff, #eff7ff); box-shadow: 0 24px 70px rgba(8,31,77,.32); }
+    .modal-content::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 7px; border-radius: 22px 22px 0 0; background: linear-gradient(90deg, #0b2e6f, #0b63ce, #0ea5e9); }
+    .modal-content h2 { margin-bottom: 26px; color: #102a43; font-size: 1.75rem; font-weight: 800; letter-spacing: -.04em; }
+    .modal-content label { margin: 13px 0 7px; color: #334e68; font-size: .86rem; font-weight: 700; }
+    .modal-content input { padding: 12px 14px; border-color: #cbdff7; border-radius: 11px; background: #fff; }.modal-content input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14,165,233,.13); }
+    .error-message { min-height: 16px; margin: 4px 0 0; padding: 0; color: #dc2626; font-size: .75rem; }
+    .btn-submit { margin-top: 18px; border-radius: 11px; background: linear-gradient(135deg, #0b63ce, #0ea5e9); font-weight: 700; box-shadow: 0 9px 18px rgba(11,99,206,.22); }.btn-submit:hover { background: #084fa6; }
+    .close { top: 14px; right: 14px; width: 34px; height: 34px; color: #0b63ce; background: #eff6ff; }.close:hover { background: #0b63ce; }
+    .form-switch { color: #64748b; }.form-switch a { color: #0b63ce; font-weight: 700; }.btn-google { border: 1px solid #cbdff7; border-radius: 11px; background: #fff; color: #334e68; font-weight: 700; }.btn-google:hover { background: #eff6ff; color: #0b63ce; }
+
+    .modal-content {
+        padding: 0 34px 32px;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .modal-content::before { height: 0; }
+
+    .auth-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 -34px 28px;
+        padding: 25px 34px;
+        color: #ffffff;
+        background: linear-gradient(125deg, #0b2e6f, #0b63ce 64%, #0ea5e9);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .auth-brand::after {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        top: -75px;
+        right: -32px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 50%;
+        box-shadow: 0 0 0 26px rgba(255,255,255,.05);
+    }
+
+    .auth-brand-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255,255,255,.32);
+        border-radius: 13px;
+        background: rgba(255,255,255,.15);
+        font-size: 1.1rem;
+    }
+
+    .auth-brand strong { display: block; font-size: 1.3rem; letter-spacing: -.04em; }
+    .auth-brand span { display: block; margin-top: 1px; color: rgba(255,255,255,.76); font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+    .modal-content h2 { margin-bottom: 20px; text-align: left; font-size: 1.55rem; }
+    .modal-content form { animation: authFormIn .28s ease; }
+    @keyframes authFormIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .btn-submit { min-height: 46px; }
+    .btn-google { min-height: 44px; text-decoration: none; }
+    @media (max-width: 480px) { .modal { padding: 14px; }.modal-content { padding: 0 24px 26px; border-radius: 18px; }.auth-brand { margin: 0 -24px 24px; padding: 22px 24px; }.close { z-index: 2; } }
+</style>
+
+<body>
+    <!-- MODAL: chứa các form đăng nhập, đăng ký và quên mật khẩu -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <!-- Biểu tượng đóng modal -->
+            <span class="close" aria-label="Đóng"><i class="fas fa-times"></i></span>
+            <div class="auth-brand">
+                <div class="auth-brand-icon"><i class="fas fa-compass"></i></div>
+                <div><strong>GoVie</strong><span>Khám phá Việt Nam</span></div>
+            </div>
+            <!-- Form Đăng nhập -->
+            <form id="login-form">
+                <h2>Đăng nhập</h2>
+
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" name="login-email" placeholder="Nhập email" required />
+                <small class="error-message" id="email-error"></small>
+
+                <label for="login-password">Mật khẩu</label>
+                <input type="password" id="login-password" name="login-password" placeholder="Nhập mật khẩu" required />
+                <small class="error-message" id="password-error"></small>
+
+                <button type="submit" class="btn-submit">Đăng nhập</button>
+
+                <!-- Đăng nhập bằng Google -->
+                <a href="/auth/google" class="btn-google"><i class="fab fa-google"></i> Đăng nhập bằng Google</a>
+
+                <!-- Liên kết chuyển đổi sang form khác -->
+                <p class="form-switch">
+                    <a href="#" id="forgot-link">Quên mật khẩu?</a><br />
+                    Chưa có tài khoản? <a href="#" id="register-link">Đăng ký</a>
+                </p>
+            </form>
+
+            <!-- Form Đăng ký -->
+            <form id="register-form" style="display: none;">
+                <h2>Đăng ký</h2>
+                <label for="register-name">Họ và tên</label>
+                <input type="text" id="register-name" name="register-name" placeholder="Nhập họ và tên" required />
+                <small class="error-message" id="fullname-error"></small>
+
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" name="register-email" placeholder="Nhập email" required />
+                <small class="error-message" id="email-sign-error"></small>
+
+                <label for="register-password">Mật khẩu</label>
+                <input type="password" id="register-password" name="register-password" placeholder="Nhập mật khẩu"
+                    required />
+                <small class="error-message" id="password-sign-error"></small>
+
+                <button type="submit" class="btn-submit">Đăng ký</button>
+
+                <p class="form-switch">
+                    Đã có tài khoản? <a href="#" id="back-to-login-from-register">Đăng nhập</a>
+                </p>
+            </form>
+
+            <!-- Form Quên mật khẩu -->
+            <form id="forgot-form" style="display: none;">
+                <h2>Quên mật khẩu</h2>
+                <label for="forgot-email">Email</label>
+                <input type="email" id="forgot-email" name="forgot-email" placeholder="Nhập email của bạn" required />
+                <small class="error-message" id="email-forgot-password-error"></small>
+
+                <button type="submit" class="btn-submit">Gửi yêu cầu</button>
+                <p class="form-switch">
+                    Nhớ lại mật khẩu? <a href="#" id="back-to-login-from-forgot">Đăng nhập</a>
+                </p>
+            </form>
+
+            <!-- Form nhập mã xác nhận -->
+            <form id="verify-form" style="display: none;">
+                <h2>Nhập mã xác nhận</h2>
+                <label for="verification-code">Mã xác nhận</label>
+                <input type="number" id="verification-code" name="verification-code" placeholder="Nhập mã xác nhận"
+                    required />
+                <small class="error-message" id="verification-error"></small>
+
+                <button type="submit" class="btn-submit">Xác nhận</button>
+
+                <p class="form-switch">
+                    Không nhận được mã?
+                    <a id="resend-code">Gửi lại mã</a>
+                    <span id="resend-countdown"></span><span class="second"> giây</span>
+                </p>
+            </form>
+
+            <!-- Form Đổi mật khẩu -->
+            <form id="change-password-form" style="display: none;">
+                <h2>Đổi mật khẩu</h2>
+                <label for="new-password">Mật khẩu mới</label>
+                <input type="password" id="new-password" name="new-password" placeholder="Nhập mật khẩu mới" required />
+                <small class="error-message" id="new-password-error"></small>
+
+                <label for="confirm-new-password">Xác nhận mật khẩu mới</label>
+                <input type="password" id="confirm-new-password" name="confirm-new-password"
+                    placeholder="Nhập lại mật khẩu mới" required />
+                <small class="error-message" id="confirm-new-password-error"></small>
+
+                <button type="submit" class="btn-submit">Đổi mật khẩu</button>
+
+                <p class="form-switch">
+                    Quay lại đăng nhập? <a href="#" id="back-to-login-from-change">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript xử lý modal và các form -->
+    <script type="module" src="/js/auth.js"></script>
+</body>
+
+</html>

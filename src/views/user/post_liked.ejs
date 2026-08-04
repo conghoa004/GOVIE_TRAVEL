@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài viết yêu thích - GoVie</title>
+  <style>
+    #liked-page { --liked-ink: #102a43; --liked-muted: #64748b; --liked-brand: #0b63ce; --liked-coral: #0ea5e9; --liked-sand: #eff7ff; margin-top: 75px; overflow: hidden; color: var(--liked-ink); background: #fff; }
+    #liked-page * { box-sizing: border-box; }
+    .liked-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .liked-hero { position: relative; overflow: hidden; padding: 64px 0 68px; color: #fff; background: linear-gradient(115deg, #0b2e6f, #0b63ce 62%, #0ea5e9); }
+    .liked-hero::before { content: '♥'; position: absolute; right: 7%; top: -70px; color: rgba(255,255,255,.07); font-family: Georgia, serif; font-size: 350px; line-height: 1; transform: rotate(-12deg); }
+    .liked-hero-content { position: relative; z-index: 1; max-width: 730px; }
+    .liked-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 15px; color: #bae6fd; font-size: .77rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .liked-kicker i { color: var(--liked-coral); }
+    .liked-hero h1 { margin: 0 0 14px; font-size: clamp(2.45rem, 5vw, 4.15rem); line-height: 1.05; letter-spacing: -.045em; font-weight: 700; }
+    .liked-hero p { max-width: 570px; margin: 0; color: rgba(255,255,255,.82); font-size: 1.06rem; line-height: 1.75; }
+
+    .liked-content { min-height: 480px; padding: 63px 0 88px; background: linear-gradient(180deg, var(--liked-sand) 0, #fff 72%); }
+    .liked-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 31px; }
+    .liked-heading h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.035em; }
+    .liked-heading p { margin: 0; color: var(--liked-muted); }
+    .liked-total { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 99px; color: var(--liked-brand); background: #dbeafe; font-size: .83rem; font-weight: 700; white-space: nowrap; }
+    .liked-total i { color: var(--liked-coral); }
+    .liked-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+    .liked-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dbeafe; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px rgba(16,42,67,.05); cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .liked-card:hover { transform: translateY(-7px); border-color: #93c5fd; box-shadow: 0 19px 38px rgba(11,99,206,.16); }
+    .liked-image { height: 205px; overflow: hidden; background: #dbeafe; }
+    .liked-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .liked-card:hover .liked-image img { transform: scale(1.07); }
+    .remove-favorite-btn { position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; place-items: center; width: 39px; height: 39px; border: 0; border-radius: 50%; color: #fff; background: rgba(16,42,67,.72); backdrop-filter: blur(8px); cursor: pointer; box-shadow: 0 4px 12px rgba(16,42,67,.2); transition: transform .2s, background .2s; }
+    .remove-favorite-btn i { font-size: 1rem; }
+    .remove-favorite-btn:hover { background: var(--liked-coral); transform: scale(1.1); }
+    .remove-favorite-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .liked-card-body { display: flex; flex: 1; flex-direction: column; padding: 21px; }
+    .liked-card-body h3 { display: -webkit-box; overflow: hidden; margin: 0 0 10px; color: var(--liked-ink); font-size: 1.15rem; font-weight: 700; line-height: 1.4; -webkit-line-clamp: 2; -webkit-box-orient: vertical; transition: color .2s; }
+    .liked-card:hover h3 { color: var(--liked-brand); }
+    .liked-card-body > p { display: -webkit-box; overflow: hidden; margin: 0 0 20px; color: var(--liked-muted); font-size: .91rem; line-height: 1.65; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .meta { display: flex; justify-content: space-between; gap: 11px; margin-top: auto; padding-top: 15px; border-top: 1px solid #e5eefb; color: #78909f; font-size: .76rem; }
+    .meta p { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0; }
+    .posted-date { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta i { color: var(--liked-brand); }
+
+    .empty-category { max-width: 650px; margin: 0 auto; padding: 60px 30px; border: 1px solid #dbeafe; border-radius: 22px; text-align: center; background: #fff; box-shadow: 0 14px 32px rgba(11,99,206,.08); }
+    .empty-icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 21px; border-radius: 50%; color: var(--liked-brand); background: #dbeafe; font-size: 1.8rem; }
+    .empty-title { margin: 0 0 10px; font-size: 1.55rem; }
+    .empty-message { max-width: 420px; margin: 0 auto 25px; color: var(--liked-muted); line-height: 1.7; }
+    .back-home-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 19px; border-radius: 10px; color: #fff; background: var(--liked-brand); font-weight: 700; text-decoration: none; box-shadow: 0 9px 18px rgba(11,99,206,.2); transition: transform .2s, background .2s; }
+    .back-home-btn:hover { color: #fff; background: #084fa6; transform: translateY(-3px); }
+
+    @media (max-width: 980px) { .liked-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) { #liked-page { margin-top: 70px; } .liked-container { width: min(100% - 32px, 1180px); } .liked-hero { padding: 50px 0; } .liked-content { padding: 46px 0 65px; } .liked-heading { flex-direction: column; align-items: start; gap: 12px; } .liked-grid { grid-template-columns: 1fr; gap: 18px; } .liked-image { height: 220px; } }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header.ejs") %>
+
+  <main id="liked-page">
+    <section class="liked-hero"><div class="liked-container liked-hero-content"><span class="liked-kicker"><i class="fa-solid fa-heart"></i> Bộ sưu tập của bạn</span><h1>Những bài viết bạn yêu thích</h1><p>Lưu lại cảm hứng hôm nay để sẵn sàng cho chuyến đi tiếp theo. Tất cả bài viết bạn đã thích đều ở đây.</p></div></section>
+    <section class="liked-content"><div class="liked-container">
+      <% if (posts.length > 0) { %>
+        <div class="liked-heading"><div><h2>Danh sách đã lưu</h2><p>Chạm vào bài viết để đọc lại và tiếp tục hành trình khám phá.</p></div><span class="liked-total"><i class="fa-solid fa-heart"></i><%= posts.length %> bài viết</span></div>
+        <div class="liked-grid">
+          <% posts.forEach((post) => { %>
+            <article class="liked-card" onclick="window.location.href='/bai-viet?id=<%= post.ID %>'">
+              <div class="liked-image"><img src="<%= post.Thumbnail %>" alt="<%= post.Title %>"></div>
+              <button class="remove-favorite-btn" type="button" onclick="removeFavorite('<%= post.ID %>', event)" title="Bỏ yêu thích" aria-label="Bỏ thích bài viết <%= post.Title %>"><i class="fa-solid fa-heart-crack"></i></button>
+              <div class="liked-card-body"><h3><%= post.Title %></h3><p><%= post.Description %></p><div class="meta"><p class="posted-date"><i class="fa-regular fa-calendar"></i><%= new Date(post.CreateAt).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }) %></p><p><i class="fa-regular fa-eye"></i><%= parseInt(post.Views).toLocaleString("vi-VN") %></p></div></div>
+            </article>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-category"><div class="empty-icon"><i class="fa-regular fa-heart"></i></div><h2 class="empty-title">Chưa có bài viết yêu thích</h2><p class="empty-message">Hãy thả tim những bài viết khiến bạn hứng thú. Chúng sẽ được lưu lại ở đây để bạn dễ dàng tìm lại.</p><a href="/" class="back-home-btn">Khám phá ngay <i class="fa-solid fa-arrow-right"></i></a></div>
+      <% } %>
+    </div></section>
+  </main>
+
+  <%- include("../partials/footer.ejs") %>
+  <script src="/js/post_liked.js"></script>
+</body>
+</html>

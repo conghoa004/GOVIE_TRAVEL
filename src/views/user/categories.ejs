@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh mục - GoVie</title>
+  <style>
+    #category-page { --cat-ink: #102a43; --cat-muted: #64748b; --cat-brand: #0b63ce; --cat-accent: #0ea5e9; --cat-sand: #eff7ff; margin-top: 75px; overflow: hidden; color: var(--cat-ink); background: #fff; }
+    #category-page * { box-sizing: border-box; }
+    .category-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .category-hero { position: relative; min-height: 285px; display: grid; align-items: center; overflow: hidden; padding: 55px 0; color: #fff; background: linear-gradient(115deg, #0b2e6f, #0b63ce 62%, #0ea5e9); }
+    .category-hero::before, .category-hero::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
+    .category-hero::before { top: -290px; right: -90px; width: 520px; height: 520px; box-shadow: 0 0 0 58px rgba(255,255,255,.035); }
+    .category-hero::after { bottom: -110px; right: 29%; width: 200px; height: 200px; }
+    .category-hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .category-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 15px; color: #bae6fd; font-size: .77rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .category-kicker::before { content: ''; width: 28px; height: 2px; background: var(--cat-accent); }
+    .category-hero h1 { margin: 0 0 14px; font-size: clamp(2.45rem, 5vw, 4.2rem); line-height: 1.06; letter-spacing: -.045em; font-weight: 700; }
+    .category-hero p { max-width: 570px; margin: 0; color: rgba(255,255,255,.82); font-size: 1.06rem; line-height: 1.75; }
+
+    .featured-section { padding: 58px 0 0; background: var(--cat-sand); }
+    .featured-title { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 24px; }
+    .featured-title h2, .category-heading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.035em; line-height: 1.15; }
+    .featured-title p { margin: 8px 0 0; color: var(--cat-muted); }
+    .featured-label { color: var(--cat-brand); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .featured-label::before { content: '•'; padding-right: 7px; color: var(--cat-accent); font-size: 1.2rem; vertical-align: -1px; }
+    .slider-section { padding-bottom: 58px; }
+    .slider-section .slider { border-radius: 22px; box-shadow: 0 19px 42px rgba(16,42,67,.16); }
+
+    .posts-section { padding: 68px 0 88px; background: #fff; }
+    .category-heading { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
+    .category-heading p { margin: 9px 0 0; color: var(--cat-muted); }
+    .post-total { padding: 9px 13px; border-radius: 99px; color: var(--cat-brand); background: #dbeafe; font-size: .84rem; font-weight: 700; white-space: nowrap; }
+    .destinations-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+    .destination-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #e4ecef; border-radius: 18px; color: inherit; background: #fff; box-shadow: 0 8px 20px rgba(16,42,67,.05); text-decoration: none; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .destination-card:hover { transform: translateY(-7px); border-color: transparent; box-shadow: 0 19px 36px rgba(16,42,67,.14); color: inherit; }
+    .destination-image { height: 205px; overflow: hidden; background: #dfeaec; }
+    .destination-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .destination-card:hover .destination-image img { transform: scale(1.07); }
+    .destination-info { display: flex; flex: 1; flex-direction: column; padding: 21px; }
+    .destination-info h3 { display: -webkit-box; overflow: hidden; margin: 0 0 10px; color: var(--cat-ink); font-size: 1.15rem; font-weight: 700; line-height: 1.4; -webkit-line-clamp: 2; -webkit-box-orient: vertical; transition: color .2s; }
+    .destination-card:hover h3 { color: var(--cat-brand); }
+    .destination-info > p { display: -webkit-box; overflow: hidden; margin: 0 0 20px; color: var(--cat-muted); font-size: .91rem; line-height: 1.65; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 15px; border-top: 1px solid #edf1f3; color: #78909f; font-size: .76rem; }
+    .meta p { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0; }
+    .meta .posted-date { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .meta i { color: var(--cat-brand); }
+
+    .empty-category { max-width: 660px; margin: 0 auto; padding: 58px 30px; border: 1px solid #e4ecef; border-radius: 22px; text-align: center; background: #fff; box-shadow: 0 13px 30px rgba(16,42,67,.07); }
+    .empty-icon { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 20px; border-radius: 50%; color: var(--cat-brand); background: #e5f5f3; font-size: 1.8rem; }
+    .empty-title { margin: 0 0 10px; font-size: 1.55rem; }
+    .empty-message { max-width: 430px; margin: 0 auto 25px; color: var(--cat-muted); line-height: 1.7; }
+    .back-home-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 19px; border-radius: 10px; color: #fff; background: var(--cat-brand); font-weight: 700; text-decoration: none; box-shadow: 0 9px 18px rgba(8,126,139,.2); transition: transform .2s, background .2s; }
+    .back-home-btn:hover { color: #fff; background: #084fa6; transform: translateY(-3px); }
+
+    @media (max-width: 980px) { .destinations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) { #category-page { margin-top: 70px; } .category-container { width: min(100% - 32px, 1180px); } .category-hero { min-height: 270px; padding: 46px 0; } .featured-section { padding-top: 43px; } .featured-title, .category-heading { align-items: start; flex-direction: column; gap: 12px; } .slider-section { padding-bottom: 44px; } .posts-section { padding: 48px 0 65px; } .destinations-grid { grid-template-columns: 1fr; gap: 18px; } .destination-image { height: 220px; } }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header.ejs") %>
+
+  <main id="category-page">
+    <section class="category-hero">
+      <div class="category-container category-hero-content">
+        <span class="category-kicker">Cẩm nang du lịch GoVie</span>
+        <% if (posts.length > 0) { %>
+          <h1><%= posts[0].CategoryName %></h1>
+          <p>Khám phá những câu chuyện, gợi ý và kinh nghiệm đáng tin cậy để hành trình của bạn trọn vẹn hơn.</p>
+        <% } else { %>
+          <h1>Khám phá điểm đến</h1>
+          <p>Những hành trình thú vị và cảm hứng du lịch luôn đang chờ bạn tại GoVie.</p>
+        <% } %>
+      </div>
+    </section>
+
+    <% if (posts.length > 0) { %>
+      <section class="featured-section">
+        <div class="category-container">
+          <div class="featured-title"><div><span class="featured-label">Nổi bật</span><h2>Cảm hứng cho chuyến đi tiếp theo</h2><p>Những bài viết được cộng đồng GoVie quan tâm.</p></div></div>
+          <div class="slider-section"><%- include("../partials/slider.ejs") %></div>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="posts-section">
+      <div class="category-container">
+        <% if (posts.length > 0) { %>
+          <div class="category-heading"><div><span class="featured-label">Tất cả bài viết</span><h2><%= posts[0].CategoryName %></h2><p>Chọn một bài viết và bắt đầu hành trình khám phá của riêng bạn.</p></div><span class="post-total"><%= posts.length %> bài viết</span></div>
+          <div class="destinations-grid">
+            <% posts.forEach((post) => { %>
+              <a href="/bai-viet?id=<%= post.ID %>" class="destination-card">
+                <div class="destination-image"><img src="<%= post.Thumbnail %>" alt="<%= post.Title %>"></div>
+                <div class="destination-info">
+                  <h3><%= post.Title %></h3>
+                  <p><%= post.Description %></p>
+                  <div class="meta"><p class="posted-date"><i class="fa-regular fa-calendar"></i><%= new Date(post.CreateAt).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }) %></p><p class="views"><i class="fa-regular fa-eye"></i><%= parseInt(post.Views).toLocaleString("vi-VN") %></p></div>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-category"><div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div><h2 class="empty-title">Chưa có bài viết nào</h2><p class="empty-message">Danh mục này chưa có nội dung. Hãy quay lại sau hoặc khám phá những điểm đến khác của GoVie.</p><a href="/" class="back-home-btn">Khám phá trang chủ <i class="fa-solid fa-arrow-right"></i></a></div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer.ejs") %>
+</body>
+</html>

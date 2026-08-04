@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản bị khóa - GoVie</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Font Awesome -->
+  <style>
+    :root {
+      --gv-primary: #0b2e6f;
+      --gv-secondary: #0b63ce;
+      --gv-bg: #eff7ff;
+      --gv-card-bg: #ffffff;
+      --gv-font: 'Poppins', sans-serif;
+    }
+    
+    body {
+      font-family: var(--gv-font);
+      background: radial-gradient(circle at 10% 10%, #dbeafe, transparent 30%), var(--gv-bg);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gv-container {
+      width: 90%;
+      max-width: 760px;
+      margin: 110px auto 40px;
+      background-color: var(--gv-card-bg);
+      padding: 54px;
+      border: 1px solid #bfdbfe;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(11,99,206,.14);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .gv-container:hover {
+      transform: translateY(-5px); /* Hiệu ứng nâng nhẹ khi hover */
+    }
+
+    .gv-header {
+      margin-bottom: 40px;
+    }
+
+    .gv-header__icon {
+      font-size: 3.5rem;
+      color: var(--gv-secondary);
+      margin-bottom: 20px;
+    }
+
+    .gv-header__title {
+      font-size: 2.8rem;
+      color: var(--gv-primary);
+      margin: 0 0 15px;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .gv-header__title::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(135deg, #0b63ce, #0ea5e9);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -10px;
+      border-radius: 2px;
+    }
+
+    .gv-header__desc {
+      font-size: 1.2rem;
+      color: #666;
+      font-style: italic;
+    }
+
+    .gv-content {
+      margin-bottom: 40px;
+    }
+
+    .gv-content__text {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      text-align: center; /* Chuyển sang căn giữa cho đẹp hơn */
+    }
+
+    .gv-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 14px 40px;
+      background-color: var(--gv-secondary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .gv-button i {
+      margin-right: 10px;
+    }
+
+    .gv-button:hover {
+      background-color: #084fa6;
+      transform: scale(1.05); /* Phóng to nhẹ khi hover */
+    }
+
+    .gv-link {
+      color: var(--gv-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .gv-link:hover {
+      text-decoration: underline;
+      color: #084fa6;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .gv-container {
+        padding: 30px;
+        margin-top: 100px;
+      }
+      .gv-header__title {
+        font-size: 2.2rem;
+      }
+      .gv-header__icon {
+        font-size: 2.8rem;
+      }
+      .gv-content__text {
+        font-size: 1rem;
+      }
+      .gv-button {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER: include header nếu có -->
+  <%- include("../partials/header") %>
+
+  <main>
+    <div class="gv-container" id="gvBlockedContainer">
+      <header class="gv-header" id="gvBlockedHeader">
+        <i class="fas fa-lock gv-header__icon"></i> <!-- Icon khóa -->
+        <h1 class="gv-header__title">Tài khoản bị khóa</h1>
+        <p class="gv-header__desc">Chúng tôi rất tiếc phải thông báo điều này</p>
+      </header>
+
+      <section class="gv-content" id="gvBlockedContent">
+        <p class="gv-content__text">
+          Tài khoản của bạn đã bị khóa do vi phạm các điều khoản sử dụng của GoVie. Điều này có thể xảy ra nếu chúng tôi phát hiện hoạt động bất thường hoặc không tuân thủ chính sách của chúng tôi.
+        </p>
+        <p class="gv-content__text">
+          Nếu bạn cho rằng đây là một nhầm lẫn, vui lòng liên hệ với đội ngũ hỗ trợ của chúng tôi qua email <a href="mailto:support@govie.com" class="gv-link">support@govie.com</a> để được xem xét lại. Vui lòng cung cấp thông tin chi tiết về tài khoản của bạn.
+        </p>
+        <p class="gv-content__text">
+          Trong thời gian chờ giải quyết, bạn sẽ không thể truy cập các dịch vụ của GoVie bằng tài khoản này.
+        </p>
+      </section>
+
+      <a href="/" class="gv-button"><i class="fas fa-home"></i> Quay về trang chủ</a>
+    </div>
+  </main>
+
+  <!-- FOOTER: include footer nếu có -->
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bình Luận Bài Viết - GoVie Admin</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 & Material Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-primary: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      --bg-gradient: linear-gradient(135deg, #f4f7fe 0%, #eef2f6 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(226, 232, 240, 0.8);
+      --primary: #4318FF;
+      --primary-gradient: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+      --success-gradient: linear-gradient(135deg, #05CD99 0%, #00B584 100%);
+      
+      --text-dark: #1B2559;
+      --text-muted: #A3AED0;
+      --shadow-sm: 0px 4px 14px rgba(112, 144, 176, 0.08);
+      --shadow-md: 0px 18px 40px rgba(112, 144, 176, 0.12);
+      --border-radius-xl: 20px;
+      --border-radius-lg: 16px;
+      --border-radius-md: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .dashboard-container {
+      width: 90%;
+      max-width: 1300px;
+      margin: 90px auto 40px auto;
+    }
+
+    /* POST SUMMARY HERO CARD */
+    .post-summary-card {
+      background: linear-gradient(135deg, #1b2559 0%, #2b3674 100%);
+      border-radius: var(--border-radius-xl);
+      padding: 35px 40px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(27, 37, 89, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .post-summary-card::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(134, 140, 255, 0.3) 0%, rgba(27, 37, 89, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .summary-header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .summary-badges {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge-cat {
+      background: rgba(134, 140, 255, 0.2);
+      border: 1px solid rgba(134, 140, 255, 0.4);
+      color: #868CFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .badge-author {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: #A3AED0;
+      flex-wrap: wrap;
+    }
+
+    .summary-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-meta i {
+      color: #39B0FF;
+    }
+
+    .summary-media img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .summary-desc {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    /* COMMENTS CONTAINER */
+    .comments-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-xl);
+      padding: 35px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .comments-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--card-border);
+    }
+
+    .comments-title i {
+      color: var(--primary);
+    }
+
+    /* INDIVIDUAL COMMENT ITEM */
+    .comment-box {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+    }
+
+    .comment-box:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: #868CFF;
+    }
+
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .comment-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comment-user img.avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .comment-user-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-badge {
+      background: var(--primary-gradient);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .comment-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .comment-body {
+      font-size: 0.98rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-left: 54px;
+      margin-bottom: 14px;
+    }
+
+    .comment-actions-bar {
+      margin-left: 54px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-comment-action {
+      background: rgba(67, 24, 255, 0.08);
+      color: var(--primary);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-comment-action:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-comment-action.delete-btn,
+    .btn-comment-action.delete-reply-btn {
+      background: rgba(255, 90, 54, 0.08);
+      color: #FF5A36;
+    }
+
+    .btn-comment-action.delete-btn:hover,
+    .btn-comment-action.delete-reply-btn:hover {
+      background: #FF5A36;
+      color: #ffffff;
+    }
+
+    .btn-comment-action.edit-btn,
+    .btn-comment-action.edit-reply-btn {
+      background: rgba(5, 205, 153, 0.08);
+      color: #00A375;
+    }
+
+    .btn-comment-action.edit-btn:hover,
+    .btn-comment-action.edit-reply-btn:hover {
+      background: #05CD99;
+      color: #ffffff;
+    }
+
+    /* REPLIES SECTION */
+    .reply-section {
+      margin-top: 16px;
+      margin-left: 54px;
+      padding-left: 20px;
+      border-left: 3px solid rgba(67, 24, 255, 0.15);
+    }
+
+    .reply-comment {
+      background: #f8fafc;
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    /* COMMENT INPUT FORM */
+    .new-comment-form {
+      margin-top: 35px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .new-comment-form textarea {
+      width: 100%;
+      height: 110px;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      outline: none;
+      resize: vertical;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    .new-comment-form textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.1);
+    }
+
+    .new-comment-form button {
+      margin-top: 14px;
+      padding: 11px 28px;
+      background: var(--primary-gradient);
+      border: none;
+      color: #ffffff;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(67, 24, 255, 0.25);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .new-comment-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(67, 24, 255, 0.35);
+    }
+
+    .empty-comments-box {
+      text-align: center;
+      padding: 40px;
+      background: #f8fafc;
+      border: 2px dashed var(--card-border);
+      border-radius: var(--border-radius-lg);
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-container {
+        width: 95%;
+        margin-top: 80px;
+      }
+      .post-summary-card {
+        grid-template-columns: 1fr;
+      }
+      .summary-media img {
+        height: 200px;
+      }
+      .comment-body, .comment-actions-bar, .reply-section {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER ADMIN -->
+  <%- include('../partials/header_admin') %>
+
+  <div class="dashboard-container">
+    <!-- KHU VỰC THÔNG TIN BÀI VIẾT GỐC -->
+    <% if(post) { %>
+      <div class="post-summary-card">
+        <div class="summary-header">
+          <div class="summary-badges">
+            <span class="badge-cat"><i class="fa-solid fa-folder"></i> <%= post.CategoryName || "Danh mục" %></span>
+            <span class="badge-author"><i class="fa-solid fa-user-pen"></i> <%= post.FullName %></span>
+          </div>
+          <h1><%= post.Title %></h1>
+          <div class="summary-meta">
+            <span><i class="fa-solid fa-eye"></i> <%= parseInt(post.Views || 0).toLocaleString("vi-VN") %> Lượt xem</span>
+            <span><i class="fa-solid fa-heart"></i> <%= parseInt(post.Likes || 0).toLocaleString("vi-VN") %> Yêu thích</span>
+            <span><i class="fa-solid fa-comments"></i> <%= parseInt(post.TotalComments || 0).toLocaleString("vi-VN") %> Bình luận</span>
+            <span><i class="fa-solid fa-calendar-days"></i> <%= new Date(post.CreateAt).toLocaleString("vi-VN") %></span>
+          </div>
+          <p class="summary-desc">
+            <%= post.Description && post.Description.length > 120 ? post.Description.slice(0, 120) + "..." : post.Description %>
+          </p>
+        </div>
+        <div class="summary-media">
+          <img src="<%= post.Thumbnail %>" alt="Ảnh bài viết">
+        </div>
+      </div>
+    <% } %>
+
+    <!-- DÂN BÌNH LUẬN CARD -->
+    <div class="comments-card">
+      <div class="comments-title">
+        <i class="fa-solid fa-comments"></i> Thảo Luận & Bình Luận
+      </div>
+
+      <% if (comments && comments.length > 0) { %>
+        <% comments.forEach(comment => { %>
+          <div class="comment-box comment" data-id="<%= comment.CommentID %>">
+            <div class="comment-head">
+              <div class="comment-user">
+                <img class="avatar" src="<%= comment.Avatar || '/img/icon/user.png' %>" alt="Avatar">
+                <div class="comment-user-name">
+                  <%= comment.FullName %> 
+                  <% if (comment.Role === 'admin') { %> 
+                    <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Admin</span> 
+                  <% } %>
+                </div>
+              </div>
+              <div class="comment-time">
+                <i class="fa-solid fa-clock"></i> <%= new Date(comment.UpdateAt).toLocaleString("vi-VN") %>
+              </div>
+            </div>
+
+            <div class="comment-body">
+              <p><%= comment.Content %></p>
+            </div>
+
+            <div class="comment-actions-bar comment-actions">
+              <button class="btn-comment-action reply-btn" data-id="<%= comment.ID %>">
+                <i class="fa-solid fa-reply"></i> Trả lời
+              </button>
+              <% if (session.user && session.user.ID === comment.UserID) { %>
+                <button class="btn-comment-action edit-btn" data-id="<%= comment.ID %>">
+                  <i class="fa-solid fa-pen"></i> Sửa
+                </button>
+              <% } %>
+              <button class="btn-comment-action delete-btn" onclick="deleteComment('<%= comment.ID %>', 'main')">
+                <i class="fa-solid fa-trash"></i> Xóa
+              </button>
+            </div>
+            
+            <!-- PHẦN PHẢN HỒI (REPLY) -->
+            <div class="reply-section">
+              <% if (comment.Replies && comment.Replies.length > 0) { %>
+                <% comment.Replies.forEach(reply => { %>
+                  <div class="reply-comment" data-id="<%= reply.ReplyID %>">
+                    <div class="comment-head">
+                      <div class="comment-user">
+                        <img class="avatar" src="<%= reply.Avatar || '/img/icon/user.png' %>" alt="Avatar">
+                        <div class="comment-user-name">
+                          <%= reply.FullName %> 
+                          <% if (reply.Role === 'admin') { %> 
+                            <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Admin</span> 
+                          <% } %>
+                        </div>
+                      </div>
+                      <div class="comment-time">
+                        <i class="fa-solid fa-clock"></i> <%= new Date(reply.CreatedAt).toLocaleString("vi-VN") %>
+                      </div>
+                    </div>
+                    <div class="comment-body" style="margin-left: 44px;">
+                      <p><%= reply.Content %></p>
+                    </div>
+                    <div class="comment-actions-bar reply-actions" style="margin-left: 44px;">
+                      <% if (session.user && session.user.ID === reply.UserID) { %>
+                        <button class="btn-comment-action edit-reply-btn" data-id="<%= reply.ID %>">
+                          <i class="fa-solid fa-pen"></i> Sửa
+                        </button>
+                      <% } %>
+                      <button class="btn-comment-action delete-reply-btn" onclick="deleteComment('<%= reply.ID %>', 'reply')">
+                        <i class="fa-solid fa-trash"></i> Xóa
+                      </button>
+                    </div>
+                  </div>
+                <% }) %>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="empty-comments-box">
+          <i class="fa-regular fa-comment-dots" style="font-size: 2.5rem; margin-bottom: 10px; color: var(--text-muted); display: block;"></i>
+          Chưa có bình luận nào cho bài viết này.
+        </div>
+      <% } %>
+
+      <!-- FORM VIẾT BÌNH LUẬN MỚI -->
+      <div class="new-comment-form comment-form" data-id="<%= post ? post.ID : '' %>">
+        <textarea id="commentText" placeholder="Viết phản hồi hoặc bình luận của quản trị viên..."></textarea>
+        <button id="submitComment">
+          <i class="fa-solid fa-paper-plane"></i> Gửi bình luận
+        </button>
+      </div>
+    </div>   
+  </div>
+
+  <!-- FOOTER -->
+  <%- include('../partials/footer') %>
+
+  <!-- SCRIPT -->
+  <script src="/js/manager_comments.js"></script>
+</body>
+
+</html>

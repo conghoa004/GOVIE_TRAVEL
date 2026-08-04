@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Không tìm thấy trang</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a; /* Nền tối sang trọng */
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #f8fafc;
+      position: relative;
+    }
+
+    /* Hiệu ứng các khối hình nền trôi nổi sinh động */
+    .background-shapes div {
+      position: absolute;
+      border-зу-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.5;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: #6366f1;
+      top: -10%;
+      left: -10%;
+    }
+
+    .shape-2 {
+      width: 350px;
+      height: 350px;
+      background: #ec4899;
+      bottom: -15%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(30px) scale(1.1); }
+    }
+
+    /* Khung chứa nội dung */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+
+    /* Số 404 với hiệu ứng chữ phát sáng */
+    h1 {
+      font-size: 7.5em;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #818cf8 0%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #f1f5f9;
+    }
+
+    p {
+      font-size: 1em;
+      color: #94a3b8;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    /* Nút bấm chuyển hướng */
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 0.95em;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-home svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-home:hover svg {
+      transform: translateX(-4px);
+    }
+
+    /* Responsive cho thiết bị di động */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 5.5em;
+      }
+      .container {
+        padding: 35px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Các khối hình nền động -->
+  <div class="background-shapes">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+  </div>
+
+  <div class="container">
+    <h1>404</h1>
+    <h2>Oops! Lạc đường rồi...</h2>
+    <p>Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.</p>
+    <a href="/" class="btn-home">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+      </svg>
+      Về trang chủ
+    </a>
+  </div>
+
+</body>
+</html>

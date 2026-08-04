@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm nang du lịch - GoVie</title>
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    #guide-page { 
+      --contact-ink: #102a43; 
+      --contact-muted: #627d98; 
+      --contact-brand: #0b63ce; 
+      --contact-accent: #0ea5e9; 
+      --contact-cream: #eff7ff; 
+      margin-top: 75px; 
+      overflow: hidden; 
+      color: var(--contact-ink); 
+      background: #fff; 
+    }
+    #guide-page * { box-sizing: border-box; }
+    #guide-page .guide-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    /* Hero Section - Đồng nhất 100% với các trang hệ thống GoVie */
+    .guide-hero { 
+      position: relative; 
+      min-height: 320px; 
+      display: grid; 
+      align-items: center; 
+      overflow: hidden; 
+      padding: 62px 0; 
+      color: #fff; 
+      background: linear-gradient(115deg, #0b2e6f 0%, #0b63ce 62%, #0ea5e9 100%); 
+    }
+    .guide-hero::before, .guide-hero::after { 
+      content: ''; 
+      position: absolute; 
+      border: 1px solid rgba(255,255,255,.14); 
+      border-radius: 50%; 
+    }
+    .guide-hero::before { 
+      width: 520px; 
+      height: 520px; 
+      right: -145px; 
+      top: -300px; 
+      box-shadow: 0 0 0 58px rgba(255,255,255,.035), 0 0 0 116px rgba(255,255,255,.025); 
+    }
+    .guide-hero::after { 
+      width: 220px; 
+      height: 220px; 
+      left: -105px; 
+      bottom: -125px; 
+    }
+    .guide-hero-content { position: relative; z-index: 1; max-width: 760px; text-align: center; }
+    .guide-kicker { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 9px; 
+      margin-bottom: 16px; 
+      color: #bae6fd; 
+      font-size: .78rem; 
+      font-weight: 700; 
+      letter-spacing: .13em; 
+      text-transform: uppercase; 
+    }
+    .guide-kicker::before { content: ''; width: 28px; height: 2px; background: var(--contact-accent); }
+    .guide-hero h1 { margin: 0 0 14px; font-size: clamp(2.5rem, 5vw, 4.35rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 700; }
+    .guide-hero p { max-width: 600px; margin: 0 auto; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.75; }
+
+    /* Layout Section */
+    .guide-section { position: relative; padding: 70px 0 92px; background: linear-gradient(180deg, var(--contact-cream) 0, #fff 68%); }
+    .guide-layout { display: grid; grid-template-columns: minmax(280px, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+    
+    /* Sidebar Navigation (Dạng Card Dark Blue) */
+    .guide-sidebar { 
+      position: sticky;
+      top: 100px;
+      display: flex; 
+      flex-direction: column; 
+      padding: clamp(26px, 3vw, 36px); 
+      border-radius: 22px; 
+      color: #fff; 
+      background: #102a43; 
+      box-shadow: 0 20px 45px rgba(16,42,67,.18); 
+    }
+    .guide-sidebar h3 { 
+      margin: 0 0 18px; 
+      font-size: 1.25rem; 
+      letter-spacing: -.02em; 
+      font-weight: 700; 
+      color: #bae6fd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guide-nav { display: flex; flex-direction: column; gap: 8px; }
+    .guide-nav a { 
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px; 
+      color: #b9c8d7; 
+      text-decoration: none; 
+      font-size: .95rem; 
+      font-weight: 600; 
+      border-radius: 12px; 
+      border: 1px solid transparent;
+      transition: all .2s ease; 
+    }
+    .guide-nav a:hover, .guide-nav a.active { 
+      color: #fff; 
+      background: rgba(255,255,255,.09); 
+      border-color: rgba(255,255,255,.12);
+      transform: translateX(4px);
+    }
+    .guide-nav a i { font-size: .85rem; color: #bae6fd; }
+
+    /* Content Area (Dạng Card White) */
+    .guide-content-wrapper { display: flex; flex-direction: column; gap: 32px; }
+    
+    .guide-card { 
+      padding: clamp(30px, 4vw, 48px); 
+      border: 1px solid #e7edf0; 
+      border-radius: 22px; 
+      background: #fff; 
+      box-shadow: 0 18px 42px rgba(16,42,67,.08); 
+      scroll-margin-top: 100px;
+    }
+    
+    .guide-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e7edf0;
+    }
+    .guide-card-header i {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      color: var(--contact-brand);
+      background: rgba(8,126,139,.1);
+      font-size: 1.2rem;
+    }
+    .guide-card-header h2 { 
+      margin: 0; 
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem); 
+      line-height: 1.2; 
+      letter-spacing: -.025em; 
+      font-weight: 700; 
+      color: var(--contact-ink);
+    }
+
+    .guide-card p { 
+      margin: 0 0 16px; 
+      color: var(--contact-muted); 
+      font-size: 1rem;
+      line-height: 1.72; 
+      text-align: justify;
+    }
+    .guide-card p:last-child { margin-bottom: 0; }
+
+    /* Grid Mẹo Du Lịch */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .tip-item {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 16px;
+      background: #fbfcfd;
+      border: 1px solid #e7edf0;
+      transition: all .2s ease;
+    }
+    .tip-item:hover {
+      border-color: var(--contact-brand);
+      box-shadow: 0 10px 24px rgba(8,126,139,.08);
+      transform: translateY(-2px);
+    }
+    .tip-item-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tip-item-header i {
+      color: var(--contact-brand);
+      font-size: 1rem;
+    }
+    .tip-item-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--contact-ink);
+    }
+    .tip-item p {
+      margin: 0;
+      font-size: .92rem;
+      color: var(--contact-muted);
+      line-height: 1.6;
+    }
+
+    /* Card Kết Luận / Lời Khuyên */
+    .guide-summary { 
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px; 
+      border: 1px solid #d6ece9; 
+      border-radius: 18px; 
+      background: #f0fdfa; 
+    }
+    .guide-summary i {
+      font-size: 1.4rem;
+      color: var(--contact-brand);
+      margin-top: 2px;
+    }
+    .guide-summary p {
+      margin: 0;
+      color: #0f5c66;
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 800px) { 
+      .guide-section { padding-top: 48px; } 
+      .guide-layout { grid-template-columns: 1fr; gap: 28px; } 
+      .guide-sidebar { position: static; } 
+    }
+    @media (max-width: 560px) { 
+      #guide-page .guide-container { width: min(100% - 32px, 1180px); } 
+      .guide-hero { min-height: 300px; padding: 58px 0; } 
+      .guide-sidebar, .guide-card { border-radius: 17px; } 
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER PARTIAL -->
+  <%- include("../partials/header") %>
+
+  <main id="guide-page">
+    <!-- Hero Banner -->
+    <section class="guide-hero">
+      <div class="guide-container guide-hero-content">
+        <span class="guide-kicker">GoVie Travel Handbook</span>
+        <h1>Cẩm Nang Du Lịch</h1>
+        <p>Tổng hợp kinh nghiệm, mẹo hữu ích và hướng dẫn chi tiết giúp bạn chuẩn bị cho những hành trình an toàn, trọn vẹn.</p>
+      </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="guide-section">
+      <div class="guide-container">
+        <div class="guide-layout">
+          
+          <!-- Sidebar Navigation -->
+          <aside class="guide-sidebar">
+            <h3><i class="fa-solid fa-compass"></i> Nội dung chính</h3>
+            <nav class="guide-nav">
+              <a href="#gvIntroSection" class="active"><i class="fa-solid fa-angle-right"></i> Giới thiệu</a>
+              <a href="#gvTipsSection"><i class="fa-solid fa-angle-right"></i> Mẹo du lịch quan trọng</a>
+              <a href="#gvPlanningSection"><i class="fa-solid fa-angle-right"></i> Lên kế hoạch hành trình</a>
+            </nav>
+          </aside>
+
+          <!-- Main Article Wrapper -->
+          <article class="guide-content-wrapper" id="gvTravelGuideContent">
+            
+            <!-- Section 1: Giới thiệu -->
+            <section class="guide-card" id="gvIntroSection">
+              <div class="guide-card-header">
+                <i class="fa-solid fa-book-open"></i>
+                <h2>Giới thiệu</h2>
+              </div>
+              <p>
+                Chào mừng bạn đến với cẩm nang du lịch của GoVie. Trang này cung cấp thông tin, kinh nghiệm và mẹo hữu ích giúp bạn có những chuyến đi an toàn, thú vị và trọn vẹn nhất.
+              </p>
+              <p>
+                Dù bạn là du khách mới lần đầu trải nghiệm hay đã có nhiều kinh nghiệm xê dịch, GoVie luôn mong muốn mang đến những gợi ý thiết thực nhất—từ cách lập kế hoạch bài bản đến các lưu ý an toàn tại mỗi điểm đến.
+              </p>
+            </section>
+
+            <!-- Section 2: Mẹo du lịch (Chuyển sang dạng Grid Card trực quan) -->
+            <section class="guide-card" id="gvTipsSection">
+              <div class="guide-card-header">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h2>Mẹo du lịch hữu ích</h2>
+              </div>
+              <p>Dưới đây là các lưu ý quan trọng được đúc kết giúp chuyến đi của bạn luôn mượt mà và trôi chảy:</p>
+              
+              <div class="tips-grid">
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-suitcase"></i>
+                    <h3>Chuẩn bị hành lý</h3>
+                  </div>
+                  <p>Sắp xếp gọn gàng, vừa đủ và ưu tiên các vật dụng thiết yếu phù hợp với thời tiết điểm đến.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-passport"></i>
+                    <h3>Giấy tờ quan trọng</h3>
+                  </div>
+                  <p>Kiểm tra, chụp ảnh lưu trữ trực tuyến và sao lưu các giấy tờ cá nhân (CCCD, hộ chiếu, vé tàu/xe).</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <h3>Nghiên cứu địa phương</h3>
+                  </div>
+                  <p>Tìm hiểu trước văn hóa, tập quán và các câu giao tiếp cơ bản để dễ dàng hòa nhập.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>An toàn cá nhân</h3>
+                  </div>
+                  <p>Cẩn trọng khi di chuyển ban đêm. Luôn chia sẻ vị trí hoặc lịch trình cho người thân.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Ứng dụng du lịch</h3>
+                  </div>
+                  <p>Cài sẵn ứng dụng bản đồ, thời tiết và giao thông địa phương để linh hoạt điều chỉnh lịch trình.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <h3>Bộ dụng cụ sơ cứu</h3>
+                  </div>
+                  <p>Mang theo túi thuốc cá nhân gồm thuốc cảm, băng gạc và thuốc tiêu hóa dự phòng.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <h3>Phương tiện thanh toán</h3>
+                  </div>
+                  <p>Chuẩn bị kết hợp cả tiền mặt mệnh giá nhỏ lẫn thẻ ngân hàng/chuyển khoản linh hoạt.</p>
+                </div>
+
+                <div class="tip-item">
+                  <div class="tip-item-header">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h3>Đặt chỗ trước</h3>
+                  </div>
+                  <p>Đặt trước vé tham quan và phòng khách sạn sớm để nhận giá tốt và tránh cháy vé mùa cao điểm.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Lên kế hoạch -->
+            <section class="guide-card" id="gvPlanningSection">
+              <div class="guide-card-header">
+                <i class="fa-solid fa-route"></i>
+                <h2>Lên kế hoạch hành trình</h2>
+              </div>
+              <p>
+                Hãy lập danh sách các điểm tham quan mong muốn và phân bổ thời gian hợp lý. Đừng cố ép một lịch trình quá dày đặc—hãy dành khoảng nghỉ để thư giãn và tận hưởng không khí địa phương.
+              </p>
+              <p>
+                Đặc biệt, thưởng thức ẩm thực bản địa cũng chính là một trong những cách tuyệt vời nhất để trải nghiệm trọn vẹn văn hóa của mỗi vùng đất bạn đặt chân đến.
+              </p>
+            </section>
+
+            <!-- Conclusion Box -->
+            <div class="guide-summary" id="gvFinalSection">
+              <i class="fa-solid fa-plane-departure"></i>
+              <p>
+                <strong>Chúc bạn có một hành trình tuyệt vời:</strong> Trang bị kỹ lưỡng kiến thức chính là chìa khóa cho mọi chuyến đi an toàn và nhiều cảm hứng. Chúc bạn có những trải nghiệm thật đáng nhớ cùng GoVie!
+              </p>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER PARTIAL -->
+  <%- include("../partials/footer") %>
+</body>
+</html>

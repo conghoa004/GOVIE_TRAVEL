@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoVie Chatbot Assistant</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Marked.js render Markdown từ Gemini -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        /* ==============================================
+           THEME VARIABLES (Xanh Biển Hiện Đại / Ocean Blue)
+        ============================================== */
+        :root {
+            --chat-primary: #0066fe;
+            /* Xanh biển tươi (Electric Ocean) */
+            --chat-primary-dark: #004ac2;
+            /* Xanh biển đậm */
+            --chat-accent: #0284c7;
+            /* Xanh lam sáng hỗ trợ */
+            --chat-bg-dark: #0f172a;
+            /* Xanh đen cao cấp cho Header */
+            --chat-ink: #1e293b;
+            /* Màu chữ tối */
+            --chat-muted: #64748b;
+            /* Màu phụ mờ */
+            --chat-light-bg: #f0f6ff;
+            /* Nền chat xanh xám nhẹ */
+            --chat-user-msg: linear-gradient(135deg, #0066fe 0%, #0284c7 100%);
+            --chat-bot-msg: #ffffff;
+            --chat-shadow: 0 16px 40px rgba(0, 102, 254, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* ==============================================
+           FLOATING CHAT BUTTON
+        ============================================== */
+        .chat-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: linear-gradient(135deg, var(--chat-primary) 0%, var(--chat-accent) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0, 102, 254, 0.35);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .chat-btn i {
+            font-size: 1.3rem;
+        }
+
+        .chat-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 102, 254, 0.45);
+        }
+
+        .chat-btn-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 13px;
+            height: 13px;
+            background-color: #22c55e;
+            border: 2px solid #fff;
+            border-radius: 50%;
+        }
+
+        /* ==============================================
+           CHAT WIDGET CONTAINER
+        ============================================== */
+        .chat-widget {
+            position: fixed;
+            bottom: 95px;
+            right: 28px;
+            width: 380px;
+            max-width: calc(100vw - 32px);
+            height: 560px;
+            max-height: calc(100vh - 120px);
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: var(--chat-shadow);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1100;
+            border: 1px solid rgba(0, 102, 254, 0.1);
+            animation: widgetSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes widgetSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ==============================================
+           CHAT HEADER
+        ============================================== */
+        .chat-header {
+            background: linear-gradient(135deg, var(--chat-bg-dark) 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: grid;
+            place-items: center;
+            color: #93c5fd;
+            font-size: 1.2rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-avatar-status {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border: 2px solid var(--chat-bg-dark);
+            border-radius: 50%;
+        }
+
+        .chat-title-group h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .chat-title-group p {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chat-close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.2s;
+        }
+
+        .chat-close-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ==============================================
+           CHAT MESSAGES AREA
+        ============================================== */
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: var(--chat-light-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* BONG BÓNG TIN NHẮN */
+        .chat-message {
+            max-width: 82%;
+            padding: 12px 16px;
+            font-size: 0.93rem;
+            line-height: 1.55;
+            word-break: break-word;
+            animation: messageFadeIn 0.25s ease-out forwards;
+        }
+
+        /* Triệt tiêu margin của thẻ <p> do Marked.js tự sinh ra */
+        .chat-message p {
+            margin-bottom: 2px;
+        }
+
+        @keyframes messageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tin nhắn từ Bot */
+        .bot-message {
+            background-color: var(--chat-bot-msg);
+            color: var(--chat-ink);
+            align-self: flex-start;
+            border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 3px 12px rgba(0, 102, 254, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .bot-message p {
+            margin-bottom: 8px;
+        }
+
+        .bot-message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bot-message ul,
+        .bot-message ol {
+            padding-left: 18px;
+            margin-bottom: 8px;
+        }
+
+        .bot-message a {
+            color: var(--chat-primary);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* Tin nhắn từ User */
+        .user-message {
+            background: var(--chat-user-msg);
+            color: #ffffff;
+            align-self: flex-end;
+            border-radius: 18px 18px 4px 18px;
+            box-shadow: 0 4px 14px rgba(0, 102, 254, 0.3);
+            font-weight: 500;
+        }
+
+        /* ==============================================
+           LOADING INDICATOR (...)
+        ============================================== */
+        .loading-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 14px 18px;
+            background-color: var(--chat-bot-msg);
+            border-radius: 18px 18px 18px 4px;
+            border: 1px solid #e2e8f0;
+            width: fit-content;
+            align-self: flex-start;
+        }
+
+        .loading-dots .dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--chat-muted);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dots .dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dots .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+                opacity: 0.4;
+            }
+
+            40% {
+                transform: scale(1);
+                opacity: 1;
+                background-color: var(--chat-primary);
+            }
+        }
+
+        /* ==============================================
+           CHAT INPUT AREA
+        ============================================== */
+        .chat-input-wrapper {
+            padding: 14px 16px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-input-wrapper input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.92rem;
+            color: var(--chat-ink);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input-wrapper input:focus {
+            background-color: #ffffff;
+            border-color: var(--chat-primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 254, 0.15);
+        }
+
+        .chat-input-wrapper button {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--chat-primary) 0%, var(--chat-primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 102, 254, 0.3);
+        }
+
+        .chat-input-wrapper button:hover:not(:disabled) {
+            transform: scale(1.06);
+            background: var(--chat-primary-dark);
+        }
+
+        .chat-input-wrapper button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .chat-widget {
+                right: 16px;
+                bottom: 82px;
+                width: calc(100vw - 32px);
+                height: 520px;
+            }
+
+            .chat-btn {
+                right: 16px;
+                bottom: 20px;
+                padding: 12px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nút Chat Floating Action -->
+    <button class="chat-btn" id="chatButton">
+        <i class="fa-solid fa-headset"></i>
+        <span>GoVie AI</span>
+    </button>
+
+    <!-- Cửa sổ Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="chat-avatar-status"></span>
+                </div>
+                <div class="chat-title-group">
+                    <h4>Trợ lý GoVie AI</h4>
+                    <p>Sẵn sàng hỗ trợ 24/7</p>
+                </div>
+            </div>
+            <button class="chat-close-btn" id="chatCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Tin nhắn -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot-message">
+                Xin chào! 👋 Tôi là trợ lý ảo GoVie. Tôi có thể giúp gì cho chuyến đi của bạn hôm nay?
+            </div>
+        </div>
+
+        <!-- Khung nhập -->
+        <div class="chat-input-wrapper">
+            <input type="text" id="chatInput" placeholder="Hỏi tôi bất kỳ điều gì..." autocomplete="off" />
+            <button id="chatSendBtn" title="Gửi tin nhắn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT CHATBOT -->
+    <script src="/js/chatbot.js"></script>
+</body>
+
+</html>

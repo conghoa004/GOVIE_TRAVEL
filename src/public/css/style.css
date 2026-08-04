@@ -1,0 +1,219 @@
+/*==============================
+      VARIABLES & RESET
+  ==============================*/
+:root {
+  --font-primary: 'Be Vietnam Pro', 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --primary-color: #1a237e;
+  /* Màu nền chính cho header */
+  --secondary-color: #1976d2;
+  /* Màu nền cho button và thanh tìm kiếm */
+  --secondary-dark: #1565c0;
+  /* Màu nền khi hover */
+  --accent-color: #bbdefb;
+  /* Màu cho hiệu ứng hover của link */
+  --light-color: #e3f2fd;
+  /* Màu chữ logo */
+  --header-padding: 15px 75px;
+  /* Padding mặc định cho header */
+  --border-radius: 6px;
+  /* Độ bo tròn cho các phần tử */
+
+  --main-background: #f4f4f4;
+  /* Màu nền chính cho trang web */
+
+  --width: 90%;
+  /* Chiều rộng tối thiểu */
+}
+
+/* Reset mặc định */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: #f4f4f4;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/*==============================
+  RESPONSIVE TABLE WRAPPER
+================================*/
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius);
+}
+
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/*==============================
+  CSS PHẦN TIÊU ĐỀ DANH MỤC (DÙNG CHUNG)
+================================*/
+/* Tăng kích thước, đậm và thêm hiệu ứng cho tiêu đề danh mục */
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #0f172a; /* Slate 900 cho phong cách hiện đại */
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  position: relative;
+  line-height: 1.3;
+}
+
+/* Thêm đường gạch dưới dạng gradient mềm mại có hiệu ứng hover */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  margin: 12px auto 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-title:hover::after {
+  width: 120px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-padding: 12px 20px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .section-title::after {
+    width: 50px;
+    height: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* Refined shared section headings. */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  margin-bottom: 32px;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  width: clamp(28px, 5vw, 58px);
+  height: 1px;
+  flex: 0 1 58px;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, #38bdf8);
+  border-radius: 999px;
+  box-shadow: none;
+  transition: width 0.3s ease;
+}
+
+.section-title::after {
+  background: linear-gradient(90deg, #38bdf8, transparent);
+}
+
+.section-title:hover::before,
+.section-title:hover::after {
+  width: clamp(38px, 7vw, 82px);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    gap: 10px;
+    font-size: 1.55rem;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    width: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    gap: 8px;
+  }
+}
+
+/* Clean, consistent headings for page sections. */
+.section-title {
+  display: block;
+  color: #0f172a;
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: none;
+  margin: 0 0 30px;
+}
+
+.section-title::before {
+  display: none;
+}
+
+.section-title::after {
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+}
+
+.section-title:hover::after {
+  width: 64px;
+}

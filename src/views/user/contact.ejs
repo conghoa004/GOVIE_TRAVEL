@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ - GoVie</title>
+  <style>
+    #contact-page { --contact-ink: #102a43; --contact-muted: #64748b; --contact-brand: #0b63ce; --contact-accent: #0ea5e9; --contact-cream: #eff7ff; margin-top: 75px; overflow: hidden; color: var(--contact-ink); background: #fff; }
+    #contact-page * { box-sizing: border-box; }
+    #contact-page .contact-container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .contact-hero { position: relative; min-height: 320px; display: grid; align-items: center; overflow: hidden; padding: 62px 0; color: #fff; background: linear-gradient(115deg, #0b2e6f 0%, #0b63ce 62%, #0ea5e9 100%); }
+    .contact-hero::before, .contact-hero::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; }
+    .contact-hero::before { width: 520px; height: 520px; right: -145px; top: -300px; box-shadow: 0 0 0 58px rgba(255,255,255,.035), 0 0 0 116px rgba(255,255,255,.025); }
+    .contact-hero::after { width: 220px; height: 220px; left: -105px; bottom: -125px; }
+    .contact-hero-content { position: relative; z-index: 1; max-width: 760px; text-align: center; }
+    .contact-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 16px; color: #bae6fd; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-kicker::before { content: ''; width: 28px; height: 2px; background: var(--contact-accent); }
+    .contact-hero h1 { margin: 0 0 14px; font-size: clamp(2.5rem, 5vw, 4.35rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 700; }
+    .contact-hero p { max-width: 600px; margin: 0 auto; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.75; }
+
+    .contact-section { position: relative; padding: 70px 0 92px; background: linear-gradient(180deg, var(--contact-cream) 0, #fff 68%); }
+    .contact-layout { display: grid; grid-template-columns: minmax(330px, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: stretch; }
+    .contact-info { display: flex; flex-direction: column; padding: clamp(30px, 4vw, 46px); border-radius: 22px; color: #fff; background: #102a43; box-shadow: 0 20px 45px rgba(16,42,67,.18); }
+    .contact-info h2, .contact-form h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; }
+    .contact-info > p { margin: 14px 0 34px; color: #b9c8d7; line-height: 1.72; }
+    .contact-item { display: grid; grid-template-columns: 45px 1fr; gap: 14px; align-items: start; padding: 21px 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .contact-item i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: #ffd18a; background: rgba(255,255,255,.09); font-size: 1rem; }
+    .contact-item small { display: block; margin-bottom: 3px; color: #91a7ba; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .contact-item p, .contact-item a { margin: 0; color: #fff; line-height: 1.55; text-decoration: none; }
+    .contact-item a:hover { color: #ffd18a; }
+    .contact-social { display: flex; gap: 10px; margin-top: auto; padding-top: 30px; }
+    .contact-social a { display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
+    .contact-social a:hover { transform: translateY(-3px); color: var(--contact-ink); background: #ffd18a; }
+
+    .contact-form { padding: clamp(30px, 4vw, 48px); border: 1px solid #e7edf0; border-radius: 22px; background: #fff; box-shadow: 0 18px 42px rgba(16,42,67,.08); }
+    .contact-form-header { margin-bottom: 34px; }
+    .contact-form-header p { margin: 10px 0 0; color: var(--contact-muted); line-height: 1.65; }
+    .contact-form form { display: grid; gap: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-field { display: grid; gap: 9px; }
+    .contact-form label { color: var(--contact-ink); font-size: .91rem; font-weight: 600; }
+    .contact-form input, .contact-form textarea { width: 100%; border: 1px solid #d7e1e7; border-radius: 11px; padding: 14px 15px; color: var(--contact-ink); background: #fbfcfd; font: inherit; outline: 0; transition: border-color .2s, box-shadow .2s, background .2s; }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: #93a4b3; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--contact-brand); background: #fff; box-shadow: 0 0 0 4px rgba(8,126,139,.12); }
+    .contact-form textarea { min-height: 158px; resize: vertical; }
+    .error-message { min-height: 17px; color: #d14343; font-size: .78rem; }
+    .contact-form button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; width: max-content; padding: 14px 23px; border: 0; border-radius: 11px; color: #fff; background: var(--contact-brand); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 9px 18px rgba(8,126,139,.22); transition: transform .2s, background .2s, box-shadow .2s; }
+    .contact-form button:hover { transform: translateY(-3px); background: #084fa6; box-shadow: 0 13px 23px rgba(11,99,206,.28); }
+    .form-privacy { margin: -8px 0 0; color: #8194a4; font-size: .78rem; line-height: 1.5; }
+
+    .container-thanks { display: none; width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: clamp(38px, 7vw, 70px) 28px; text-align: center; border: 1px solid #d6ece9; border-radius: 24px; background: #fff; box-shadow: 0 18px 42px rgba(16,42,67,.1); }
+    .thanks-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; color: #fff; background: var(--contact-brand); font-size: 2rem; box-shadow: 0 11px 24px rgba(8,126,139,.25); }
+    .thanks-wrapper h2 { margin: 0 0 13px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
+    .thanks-wrapper p { max-width: 560px; margin: 0 auto 27px; color: var(--contact-muted); line-height: 1.75; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px; color: #fff; background: var(--contact-ink); font-weight: 700; text-decoration: none; transition: transform .2s; }
+    .back-btn:hover { color: #fff; transform: translateY(-3px); }
+
+    @media (max-width: 800px) { .contact-section { padding-top: 48px; } .contact-layout { grid-template-columns: 1fr; gap: 28px; } .contact-info { order: 2; } .contact-social { margin-top: 0; } }
+    @media (max-width: 560px) { #contact-page .contact-container { width: min(100% - 32px, 1180px); } .contact-hero { min-height: 300px; padding: 58px 0; } .contact-info, .contact-form { border-radius: 17px; } .form-row { grid-template-columns: 1fr; gap: 22px; } .contact-form button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <%- include("../partials/header") %>
+
+  <main id="contact-page">
+    <section class="contact-hero">
+      <div class="contact-container contact-hero-content">
+        <span class="contact-kicker">Kết nối cùng GoVie</span>
+        <h1>Có điều muốn chia sẻ?</h1>
+        <p>Hãy gửi cho chúng tôi một lời nhắn. Đội ngũ GoVie luôn sẵn sàng lắng nghe và hỗ trợ hành trình của bạn.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="contact-container contact-content">
+        <div class="contact-layout">
+          <aside class="contact-info">
+            <h2>Thông tin liên hệ</h2>
+            <p>Chúng tôi phản hồi những lời nhắn gửi qua email trong thời gian sớm nhất.</p>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i><div><small>Điện thoại</small><a href="tel:+84123456789">+84 123 456 789</a></div></div>
+            <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><small>Email</small><a href="mailto:contact@govie.com">contact@govie.com</a></div></div>
+            <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><small>Văn phòng</small><p>27 Nguyễn Huệ, Phường 1, Vĩnh Long</p></div></div>
+            <div class="contact-social" aria-label="Mạng xã hội GoVie"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a></div>
+          </aside>
+
+          <div class="contact-form">
+            <div class="contact-form-header"><h2>Gửi lời nhắn cho chúng tôi</h2><p>Điền thông tin bên dưới, GoVie sẽ sớm phản hồi bạn.</p></div>
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field"><label for="name">Họ và tên</label><input type="text" id="name" name="name" placeholder="Nguyễn Văn A" required><small class="error-message" id="name-error"></small></div>
+                <div class="form-field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="ban@email.com" required><small class="error-message" id="email-error"></small></div>
+              </div>
+              <div class="form-field"><label for="message">Lời nhắn</label><textarea id="message" name="message" placeholder="Bạn cần GoVie hỗ trợ điều gì?" required></textarea><small class="error-message" id="message-error"></small></div>
+              <p class="form-privacy">Thông tin của bạn chỉ được dùng để phản hồi yêu cầu liên hệ.</p>
+              <button type="submit">Gửi tin nhắn <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-thanks">
+        <div class="thanks-wrapper"><i class="fa-solid fa-check thanks-icon"></i><h2>Cảm ơn bạn!</h2><p>GoVie đã nhận được lời nhắn. Đội ngũ của chúng tôi sẽ phản hồi bạn trong thời gian sớm nhất.</p><a href="/" class="back-btn">Về trang chủ <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+  <script type="module" src="/js/contact.js"></script>
+</body>
+</html>

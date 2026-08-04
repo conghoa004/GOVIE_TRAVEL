@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    /*---------------------------------------
+    POPUP TÀI KHOẢN - THIẾT KẾ NHỎ HƠN
+    ---------------------------------------*/
+    .account-popup {
+        position: fixed;
+        top: 75px;
+        right: 5vw;
+        width: 260px;
+        background: linear-gradient(135deg, #bbdefb, #ffffff);
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        padding: 16px;
+        opacity: 0;
+        transform: translateY(-15px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        z-index: 2000;
+    }
+
+    @media (max-width: 991.98px) {
+        .account-popup { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100vh; border-radius: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; padding: 0; transform: none; }
+        .account-popup.active { transform: none; }
+        .account-popup-inner { background: linear-gradient(135deg, #bbdefb, #ffffff); border-radius: 16px; padding: 24px; width: 85%; max-width: 320px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25); }
+        .account-popup::before { display: none; }
+    }
+
+    .account-popup.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .account-popup::before { content: ""; position: absolute; top: -16px; right: 30px; border: 8px solid transparent; border-bottom-color: #fff; }
+    .account-popup .profile { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e0e0e0; }
+    .account-popup .profile img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--secondary-color); margin-bottom: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+    .account-popup .profile h3 { font-size: 18px; font-weight: 600; color: var(--primary-color); margin-top: 12px; }
+    .account-popup ul { list-style: none; margin: 0; padding: 0; }
+    .account-popup ul li { position: relative; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; color: #555; transition: background-color 0.25s ease, color 0.25s ease; margin-bottom: 8px; }
+    .account-popup ul li:not(:last-child):hover { background: linear-gradient(90deg, #d0eaff, #e4f4ff); color: var(--secondary-dark); }
+    .account-popup ul li:not(:last-child)::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 0; height: 50%; background-color: var(--secondary-color); border-radius: 4px; transition: width 0.25s ease; }
+    .account-popup ul li:not(:last-child):hover::before { width: 3px; }
+    .account-popup ul li:last-child { text-align: center; font-weight: bold; color: #fff; background: linear-gradient(90deg, #ff6b6b, #fa5252); margin-bottom: 0; transition: background 0.25s ease; }
+    .account-popup ul li:last-child:hover { background: linear-gradient(90deg, #fa5252, #ff6b6b); }
+    .account-popup ul li i { margin-right: 8px; font-size: 16px; vertical-align: middle; color: inherit; }
+
+    /* Blue profile menu refresh */
+    .account-popup {
+        width: 292px;
+        overflow: visible;
+        padding: 0;
+        border: 1px solid rgba(147, 197, 253, .8);
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 18px 45px rgba(15, 56, 120, .2);
+    }
+
+    .account-popup::before {
+        top: -14px;
+        right: 28px;
+        border-width: 7px;
+        border-bottom-color: #0b63ce;
+    }
+
+    .account-popup-inner { overflow: hidden; border-radius: inherit; }
+
+    .account-popup .profile {
+        position: relative;
+        margin: 0;
+        padding: 23px 20px 19px;
+        overflow: hidden;
+        border: 0;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0b2e6f 0%, #0b63ce 62%, #0ea5e9 100%);
+    }
+
+    .account-popup .profile::before {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        top: -77px;
+        right: -38px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 50%;
+        box-shadow: 0 0 0 25px rgba(255, 255, 255, .05);
+    }
+
+    .account-popup .profile img {
+        position: relative;
+        z-index: 1;
+        width: 66px;
+        height: 66px;
+        margin-bottom: 0;
+        border: 3px solid rgba(255, 255, 255, .9);
+        box-shadow: 0 7px 18px rgba(3, 37, 84, .28);
+    }
+
+    .account-popup .profile h3 {
+        position: relative;
+        z-index: 1;
+        margin: 10px 0 0;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .account-popup ul { padding: 10px; }
+
+    .account-popup ul li {
+        display: flex;
+        align-items: center;
+        min-height: 43px;
+        margin: 2px 0;
+        padding: 0 11px;
+        border-radius: 10px;
+        color: #36536f;
+        font-size: .88rem;
+        font-weight: 600;
+    }
+
+    .account-popup ul li a {
+        flex: 1;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .account-popup ul li i {
+        width: 22px;
+        margin-right: 7px;
+        color: #0b63ce;
+        text-align: center;
+    }
+
+    .account-popup ul li:not(:last-child)::before { display: none; }
+
+    .account-popup ul li:not(:last-child):hover {
+        color: #0b63ce;
+        background: #eff6ff;
+        transform: translateX(3px);
+    }
+
+    .account-popup ul li:last-child {
+        justify-content: center;
+        margin-top: 8px;
+        padding: 0;
+        color: #dc2626;
+        background: #fff1f2;
+    }
+
+    .account-popup ul li:last-child i { color: #dc2626; }
+    .account-popup ul li:last-child a { flex: 0; white-space: nowrap; }
+    .account-popup ul li:last-child:hover { color: #ffffff; background: #dc2626; }
+    .account-popup ul li:last-child:hover i { color: #ffffff; }
+
+    @media (max-width: 991.98px) {
+        .account-popup {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            border: 0;
+            border-radius: 0;
+            background: rgba(15, 23, 42, .56);
+        }
+        .account-popup-inner { width: min(320px, calc(100% - 40px)); padding: 0; border-radius: 18px; background: #ffffff; box-shadow: 0 20px 55px rgba(15, 23, 42, .35); }
+    }
+</style>
+
+<body>
+    <div class="account-popup" id="accountPopup">
+      <div class="account-popup-inner">
+        <div class="profile">
+            <img class="account-avatar" src="<%= session.user ? (session.user.Avatar || '/img/icon/user.png') : '/img/icon/user.png' %>" alt="Avatar">
+            <%- session.user ? `<h3>${session.user.FullName}</h3>` : `<h3>Người dùng</h3>` %>         
+        </div>
+        <ul>
+            <li><i class="fas fa-user"></i><a href="/info-user">Thông tin tài khoản</a></li>
+            <li><i class="fas fa-thumbs-up"></i><a href="/like">Bài viết đã thích</a></li>
+            <li><i class="fas fa-bookmark"></i><a href="/bookmark">Bài viết đã lưu</a></li>
+            <li><i class="fas fa-sign-out-alt"></i><a href="/auth/logout">Đăng xuất</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+        document.addEventListener('error', (event) => {
+            const image = event.target;
+            if (!(image instanceof HTMLImageElement)) return;
+
+            const isUserAvatar = image.matches('.account-avatar, .user-avatar, .avatar, #avatarPreview');
+            if (isUserAvatar && image.dataset.avatarFallback !== 'true') {
+                image.dataset.avatarFallback = 'true';
+                image.src = '/img/icon/user.png';
+            }
+        }, true);
+
+        const accountBtn = document.querySelector('.account-btn');
+        const accountPopup = document.getElementById('accountPopup');
+
+        if (accountBtn) {
+            accountBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                accountPopup.classList.toggle('active');
+                const navCollapse = document.getElementById('headerNavbarNav');
+                if (navCollapse && navCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        }
+
+        if (accountBtn) {
+            document.addEventListener('click', (e) => {
+                if (!accountPopup.contains(e.target) && !accountBtn.contains(e.target)) accountPopup.classList.remove('active');
+            });
+            accountPopup.addEventListener('click', (e) => {
+                if (e.target === accountPopup) accountPopup.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

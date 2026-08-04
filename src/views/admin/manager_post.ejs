@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Bài Viết - GoVie Admin</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 & Material Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-primary: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+      --bg-gradient: linear-gradient(135deg, #f4f7fe 0%, #eef2f6 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(226, 232, 240, 0.8);
+      --primary: #4318FF;
+      --primary-gradient: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+      --success-gradient: linear-gradient(135deg, #05CD99 0%, #00B584 100%);
+      
+      --text-dark: #1B2559;
+      --text-muted: #A3AED0;
+      --shadow-sm: 0px 4px 14px rgba(112, 144, 176, 0.08);
+      --shadow-md: 0px 18px 40px rgba(112, 144, 176, 0.12);
+      --border-radius-xl: 20px;
+      --border-radius-lg: 16px;
+      --border-radius-md: 12px;
+
+      --badge-admin-bg: rgba(67, 24, 255, 0.1);
+      --badge-admin-text: #4318FF;
+      --badge-user-bg: rgba(163, 174, 208, 0.15);
+      --badge-user-text: #5d6785;
+
+      --status-active-bg: rgba(5, 205, 153, 0.12);
+      --status-active-text: #00A375;
+      --status-inactive-bg: rgba(255, 90, 54, 0.12);
+      --status-inactive-text: #E03E1A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .dashboard-container {
+      width: 92%;
+      max-width: 1400px;
+      margin: 90px auto 40px auto;
+    }
+
+    /* HEADER BANNER */
+    .page-banner {
+      background: linear-gradient(135deg, #1b2559 0%, #2b3674 100%);
+      border-radius: var(--border-radius-xl);
+      padding: 32px 40px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 15px 35px rgba(27, 37, 89, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .page-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(134, 140, 255, 0.3) 0%, rgba(27, 37, 89, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .banner-title h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .banner-title h1 i {
+      color: #868CFF;
+      font-size: 2rem;
+    }
+
+    .banner-title p {
+      color: #A3AED0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .banner-stat {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-stat i {
+      color: #05CD99;
+    }
+
+    /* FILTER BAR */
+    .filter-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-lg);
+      padding: 20px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-inputs {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      color: var(--primary);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .filter-inputs input[type="text"],
+    .filter-inputs select {
+      padding: 11px 16px 11px 42px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      outline: none;
+      background: #ffffff;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+      min-width: 220px;
+    }
+
+    .filter-inputs select {
+      cursor: pointer;
+      appearance: none;
+    }
+
+    .filter-inputs input[type="text"]:focus,
+    .filter-inputs select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(67, 24, 255, 0.1);
+    }
+
+    .btn-action-primary {
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: var(--border-radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .search-btn {
+      background: var(--primary-gradient);
+      box-shadow: 0 4px 14px rgba(67, 24, 255, 0.25);
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(67, 24, 255, 0.35);
+    }
+
+    .add-user-btn {
+      background: var(--success-gradient);
+      box-shadow: 0 4px 14px rgba(5, 205, 153, 0.25);
+    }
+
+    .add-user-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(5, 205, 153, 0.35);
+    }
+
+    /* TABLE CONTAINER */
+    .table-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      max-height: 650px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #1b2559;
+      color: #ffffff;
+    }
+
+    table th {
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border: none;
+    }
+
+    table td {
+      padding: 18px 20px;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: middle;
+    }
+
+    table tbody tr {
+      transition: all 0.25s ease;
+    }
+
+    table tbody tr:hover {
+      background: rgba(67, 24, 255, 0.03);
+    }
+
+    .post-profile {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .post-thumb-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .post-thumb {
+      width: 180px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .post-thumb-wrapper:hover .post-thumb {
+      transform: scale(1.06);
+    }
+
+    .post-info-content {
+      flex: 1;
+    }
+
+    .post-info-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .post-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-author {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(67, 24, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-category {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #39B0FF;
+      background: rgba(57, 176, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .post-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .post-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #707EAE;
+      font-weight: 500;
+    }
+
+    .post-meta-pills span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .post-meta-pills i {
+      color: #868CFF;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 112px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .status-cell {
+      width: 140px;
+      min-width: 140px;
+      white-space: nowrap;
+    }
+
+    .status-active {
+      background: var(--status-active-bg);
+      color: var(--status-active-text);
+    }
+
+    .status-inactive {
+      background: var(--status-inactive-bg);
+      color: var(--status-inactive-text);
+    }
+
+    /* ACTION BUTTONS */
+    .action-btn-grid {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .btn-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn.edit {
+      background: rgba(67, 24, 255, 0.1);
+      color: #4318FF;
+    }
+
+    .btn.edit:hover {
+      background: #4318FF;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn.delete {
+      background: rgba(255, 90, 54, 0.1);
+      color: #FF5A36;
+    }
+
+    .btn.delete:hover {
+      background: #FF5A36;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn.comment {
+      background: rgba(57, 176, 255, 0.12);
+      color: #1789FC;
+    }
+
+    .btn.comment:hover {
+      background: #1789FC;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn.highlight {
+      background: rgba(255, 181, 71, 0.15);
+      color: #E0931F;
+    }
+
+    .btn.highlight:hover {
+      background: #FFB547;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn.unhighlight {
+      background: rgba(163, 174, 208, 0.15);
+      color: #A3AED0;
+    }
+
+    .btn.unhighlight:hover {
+      background: #A3AED0;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-container {
+        width: 95%;
+        margin-top: 80px;
+      }
+      .filter-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-inputs {
+        width: 100%;
+        flex-direction: column;
+      }
+      .filter-inputs input[type="text"],
+      .filter-inputs select {
+        width: 100%;
+        min-width: 100%;
+      }
+      .post-profile {
+        flex-direction: column;
+      }
+      .post-thumb {
+        width: 100%;
+        height: 160px;
+      }
+    }
+    /* Compatibility styles for rows rendered by live search. */
+    .post-content { display: flex; gap: 14px; align-items: flex-start; }
+    .post-content > a > img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; }
+    .post-details { min-width: 0; }
+    .post-details h3 { margin: 0 0 8px; font-size: 1rem; color: var(--text-dark); }
+    .post-details p { margin: 8px 0; color: var(--text-muted); }
+    .post-author, .post-category, .post-meta { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; color: var(--text-muted); font-size: .82rem; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 30px; font-weight: 700; font-size: .82rem; }
+    .action-buttons { display: flex; justify-content: center; gap: 8px; }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER ADMIN -->
+  <%- include('../partials/header_admin') %>
+
+  <div class="dashboard-container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <div class="page-banner">
+      <div class="banner-title">
+        <h1><i class="fa-solid fa-newspaper"></i> Quản Lý Bài Viết</h1>
+        <p>Kiểm duyệt nội dung, theo dõi tương tác và quản lý điểm đến du lịch GoVie</p>
+      </div>
+      <div class="banner-stat">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>Tổng số: <%= posts ? posts.length : 0 %> bài viết</span>
+      </div>
+    </div>
+
+    <!-- KHU VỰC LỌC VÀ TÌM KIẾM -->
+    <div class="filter-card">
+      <div class="filter-inputs">
+        <div class="input-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="postSearchInput" placeholder="Tìm theo tiêu đề bài viết...">
+        </div>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-eye"></i>
+          <select id="statusFilter">
+            <option value="">Tất cả trạng thái</option>
+            <option value="public">Công khai</option>
+            <option value="private">Riêng tư</option>
+          </select>
+        </div>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-folder"></i>
+          <select id="categoryFilter">
+            <option value="">Tất cả danh mục</option>
+            <% if (categories && categories.length > 0) { %>
+              <option value="highlighted">⭐ Bài viết nổi bật</option>
+              <% categories.forEach(category => { %>
+                <option value="<%= category.CategoryName %>"><%= category.CategoryName %></option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+        <button id="searchButton" class="btn-action-primary search-btn">
+          <i class="fa-solid fa-filter"></i> Lọc dữ liệu
+        </button>
+      </div>
+
+      <a href="/admin/quan-ly/bai-viet/add">
+        <button class="btn-action-primary add-user-btn">
+          <i class="fa-solid fa-circle-plus"></i> Thêm Bài Viết
+        </button>
+      </a>
+    </div>
+
+    <!-- BẢNG DANH SÁCH BÀI VIẾT -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Thông tin bài viết</th>
+              <th>Trạng thái</th>
+              <th>Cập nhật</th>
+              <th style="text-align: center;">Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="postTableBody">
+            <% if (posts && posts.length > 0) { %>
+              <% posts.forEach(post => { %>
+                <tr data-id="<%= post.ID %>">
+                  <td style="font-weight: 700; color: #868CFF;">#<%= post.ID %></td>
+                  <td>
+                    <div class="post-profile">
+                      <div class="post-thumb-wrapper">
+                        <a href="/bai-viet?id=<%= post.ID %>" target="_blank">
+                          <img src="<%= post.Thumbnail %>" alt="Ảnh bìa" class="post-thumb">
+                        </a>
+                      </div>
+                      <div class="post-info-content">
+                        <h3>
+                          <% if (post.Title && post.Title.length > 85) { %>
+                            <%= post.Title.substring(0, 85) + '...' %>
+                          <% } else { %>
+                            <%= post.Title %>
+                          <% } %>
+                        </h3>
+                        <div class="post-tags">
+                          <span class="tag-author">
+                            <i class="fa-solid fa-user-pen"></i> <%= post.FullName || 'Tác giả' %>
+                          </span>
+                          <span class="tag-category">
+                            <i class="fa-solid fa-folder-open"></i> <%= post.CategoryName || 'Chưa phân loại' %>
+                          </span>
+                        </div>
+                        <p class="post-desc">
+                          <%= post.Description %>
+                        </p>
+                        <div class="post-meta-pills">
+                          <span><i class="fa-solid fa-eye"></i> <%= parseInt(post.Views || 0).toLocaleString("vi-VN") %></span>
+                          <span><i class="fa-solid fa-heart"></i> <%= parseInt(post.Likes || 0).toLocaleString("vi-VN") %></span>
+                          <span><i class="fa-solid fa-comments"></i> <%= parseInt(post.TotalComments || 0).toLocaleString("vi-VN") %></span>
+                          <span><i class="fa-solid fa-clock"></i>
+                            <% const CreateAt = new Date(post.CreateAt).toLocaleString('vi-VN').split(" ") %>
+                            <%= CreateAt[1] + " " + CreateAt[0] %>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="status-cell">
+                    <span class="badge-pill <%= post.Status === 'public' ? 'status-active' : 'status-inactive' %>">
+                      <i class="<%= post.Status === 'public' ? 'fa-solid fa-globe' : 'fa-solid fa-lock' %>"></i>
+                      <%= post.Status === 'public' ? 'Công khai' : 'Riêng tư' %>
+                    </span>
+                  </td>
+                  <td style="color: var(--text-muted); font-size: 0.88rem;">
+                    <% const UpdateAt = new Date(post.UpdateAt).toLocaleString('vi-VN').split(" ") %>
+                    <%= UpdateAt[1] + " " + UpdateAt[0] %>
+                  </td>
+                  <td style="text-align: center;">
+                    <div class="action-btn-grid">
+                      <a href="/admin/quan-ly/bai-viet/edit/?id=<%= post.ID %>" title="Chỉnh sửa bài viết">
+                        <button class="btn edit btn-circle">
+                          <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                      </a>
+                      <button class="btn delete btn-circle" onclick="deletePost('<%= post.ID %>')" title="Xóa bài viết">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                      <a href="/admin/quan-ly/binh-luan/?id=<%= post.ID %>" title="Quản lý bình luận">
+                        <button class="btn comment btn-circle">
+                          <i class="fa-solid fa-comments"></i>
+                        </button>
+                      </a>
+                      <button title="<%= post.Highlighted ? 'Bỏ nổi bật' : 'Đánh dấu bài viết nổi bật' %>" class="btn <%= post.Highlighted ? 'highlight' : 'unhighlight' %> btn-circle" onclick="highlightPost('<%= post.ID %>', this)">
+                        <i class="<%= post.Highlighted ? 'fa-solid fa-star' : 'fa-regular fa-star' %>"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            <% } else { %>
+              <tr>
+                <td colspan="5" class="no-data">
+                  <i class="fa-solid fa-folder-open" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                  Không tìm thấy bài viết nào
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <%- include('../partials/footer') %>
+
+  <!-- SCRIPT XỬ LÝ FORM -->
+  <script src="/js/manager_posts.js"></script>
+</body>
+
+</html>
