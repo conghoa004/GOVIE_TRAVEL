@@ -40,7 +40,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(path.join(__dirname, 'src/public')));
 
 // Port server sẽ chạy
-const PORT = 3000;
+const PORT = 5000;
 
 // Sử dụng routers 
 routers = require('./src/routers/index')
